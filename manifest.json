@@ -30,6 +30,7 @@
         "https://gemini.google.com/*"
       ],
       "js": [
+        "constants.js",
         "platforms/chatgpt.js",
         "platforms/claude.js",
         "platforms/deepseek.js",

@@ -1,5 +1,11 @@
-const MIN_FOLDER_NAME_LENGTH = 3;
-const MAX_FOLDER_NAME_LENGTH = 50;
+const {
+    MIN_FOLDER_NAME_LENGTH,
+    MAX_FOLDER_NAME_LENGTH,
+    DEFAULT_FOLDER_COLOR,
+    FOLDER_ORDER_START,
+    FOLDER_BACKGROUND_OPACITY,
+    PROMPT_BACKGROUND_OPACITY,
+} = globalThis.PromptOrganizerConstants;
 
 function injectStyles(platform) {
     const stylesheetPaths = ['styles.css', `platforms/${platform.id}.css`];
@@ -46,8 +52,8 @@ function getFoldersOrDefault(foldersWrapper) {
     normalized.hidden = Boolean(normalized.hidden);
     normalized.folders = (Array.isArray(normalized.folders) ? normalized.folders : [])
         .map((folder, index) => ({
-            folderName: folder?.folderName || `Folder ${index + 1}`,
-            color: folder?.color || '#262626',
+            folderName: folder?.folderName || `Folder ${index + FOLDER_ORDER_START}`,
+            color: folder?.color || DEFAULT_FOLDER_COLOR,
             hidden: Boolean(folder?.hidden),
             prompts: (Array.isArray(folder?.prompts) ? folder.prompts : [])
                 .filter(prompt => prompt && typeof prompt.link === 'string')
@@ -210,7 +216,7 @@ function showFolderPicker(folders, callback) {
         label.className = 'db-folder-list-modal-btn';
         label.setAttribute('for', `folder-${folder.folderName}`);
         label.addEventListener('mouseover', () => {
-            label.style.backgroundColor = folder.color || '#262626';
+            label.style.backgroundColor = folder.color || DEFAULT_FOLDER_COLOR;
         });
         label.addEventListener('mouseout', () => {
             label.style.backgroundColor = '';
@@ -269,7 +275,7 @@ function applySidebarPromptColors(folders, platform = getActivePlatform()) {
             )
         );
         item.style.backgroundColor = group
-            ? `rgb(from ${group.color} r g b / 0.3)`
+            ? `rgb(from ${group.color} r g b / ${PROMPT_BACKGROUND_OPACITY})`
             : '';
     });
 }
@@ -437,15 +443,15 @@ function renderFolders(animateInitialVisibility = false) {
                 // Folder header with toggle
                 const folderItem = document.createElement('div');
                 folderItem.className = 'db-folder-list-item';
-                folderItem.style.backgroundColor = `rgb(from ${folder.color || '#262626'} r g b / 0.5)`;
+                folderItem.style.backgroundColor = `rgb(from ${folder.color || DEFAULT_FOLDER_COLOR} r g b / ${FOLDER_BACKGROUND_OPACITY})`;
 
                 const title = document.createElement('span');
                 title.className = 'pointer db-folder-title';
                 title.setAttribute('data-folderName', folder.folderName)
                 const folderOrder = document.createElement('span');
                 folderOrder.className = 'db-folder-order';
-                folderOrder.textContent = `#${folder.order + 1}`;
-                folderOrder.title = `Folder order: ${folder.order + 1}`;
+                folderOrder.textContent = `#${folder.order + FOLDER_ORDER_START}`;
+                folderOrder.title = `Folder order: ${folder.order + FOLDER_ORDER_START}`;
                 const folderName = document.createElement('span');
                 folderName.className = 'db-folder-name';
                 folderName.textContent = folder.folderName;
@@ -602,7 +608,7 @@ function addFolderIfNotExists(folderName, color, oldValue = null, order = null) 
     chrome.storage.local.get(['folders'], (result) => {
         let folders = getFoldersOrDefault(result?.folders);
         const trimmedName = folderName.trim();
-        const maxFolderCount = folders.folders.length + (oldValue ? 0 : 1);
+        const maxFolderCount = folders.folders.length + (oldValue ? 0 : FOLDER_ORDER_START);
         const normalizedOrder = Number.isFinite(Number(order)) ? Number(order) : (oldValue ? 0 : folders.folders.length);
 
         if (! trimmedName) {
@@ -634,7 +640,7 @@ function addFolderIfNotExists(folderName, color, oldValue = null, order = null) 
             }
 
             originalFolder.folderName = trimmedName;
-            originalFolder.color = color || originalFolder.color || '#262626';
+            originalFolder.color = color || originalFolder.color || DEFAULT_FOLDER_COLOR;
             moveFolderToOrder(folders, trimmedName, normalizedOrder);
             syncFolders(folders);
             return;
@@ -647,7 +653,7 @@ function addFolderIfNotExists(folderName, color, oldValue = null, order = null) 
 
         const nextOrderIndex = normalizedOrder;
         const folderList = [...folders.folders];
-        const newFolder = { folderName: trimmedName, color: color || '#262626', hidden: true, prompts: [], order: nextOrderIndex };
+        const newFolder = { folderName: trimmedName, color: color || DEFAULT_FOLDER_COLOR, hidden: true, prompts: [], order: nextOrderIndex };
         folderList.splice(Math.max(0, Math.min(folderList.length, nextOrderIndex)), 0, newFolder);
         folders.folders = folderList.map((folder, index) => ({ ...folder, order: index }));
         syncFolders(folders);
@@ -677,13 +683,16 @@ function addPromptToFolder(folderName, prompt, folders) {
     return folders;
 }
 
-function showFolderModal(folderName = '', color = '#262626', oldValue = '', order = null) {
+function showFolderModal(folderName = '', color = DEFAULT_FOLDER_COLOR, oldValue = '', order = null) {
     chrome.storage.local.get(['folders'], (result) => {
         const folders = getFoldersOrDefault(result?.folders);
-        const validFolderCount = Math.max(1, oldValue ? folders.folders.length : folders.folders.length + 1);
+        const validFolderCount = Math.max(
+            FOLDER_ORDER_START,
+            oldValue ? folders.folders.length : folders.folders.length + FOLDER_ORDER_START
+        );
         const defaultOrder = order == null || !Number.isFinite(Number(order))
             ? validFolderCount
-            : Number(order) + 1;
+            : Number(order) + FOLDER_ORDER_START;
 
         const overlay = document.createElement('div');
         overlay.id = 'db-prompt-modal-overlay';
@@ -722,12 +731,12 @@ function showFolderModal(folderName = '', color = '#262626', oldValue = '', orde
                 return;
             }
 
-            if (! Number.isInteger(orderValue) || orderValue < 1 || orderValue > validFolderCount) {
-                alert(`Please choose an order between 1 and ${validFolderCount}.`);
+            if (! Number.isInteger(orderValue) || orderValue < FOLDER_ORDER_START || orderValue > validFolderCount) {
+                alert(`Please choose an order between ${FOLDER_ORDER_START} and ${validFolderCount}.`);
                 return;
             }
 
-            addFolderIfNotExists(name, colorValue, currentOldValue || null, orderValue - 1);
+            addFolderIfNotExists(name, colorValue, currentOldValue || null, orderValue - FOLDER_ORDER_START);
             document.body.removeChild(overlay);
         });
         const closeButton = document.createElement('button');
@@ -772,17 +781,17 @@ function showFolderModal(folderName = '', color = '#262626', oldValue = '', orde
         orderInput.type = 'number';
         orderInput.className = 'db-prompt-modal-input';
         orderInput.id = 'prompt-folder-order';
-        orderInput.min = '1';
+        orderInput.min = String(FOLDER_ORDER_START);
         orderInput.max = String(validFolderCount);
         orderInput.value = String(defaultOrder);
         orderInput.placeholder = 'Order';
         orderInput.addEventListener('input', () => {
             const rawValue = Number(orderInput.value);
             if (! Number.isFinite(rawValue)) {
-                orderInput.value = '1';
+                orderInput.value = String(FOLDER_ORDER_START);
                 return;
             }
-            const clampedValue = Math.min(Math.max(rawValue, 1), validFolderCount);
+            const clampedValue = Math.min(Math.max(rawValue, FOLDER_ORDER_START), validFolderCount);
             orderInput.value = String(clampedValue);
         });
         orderField.append(orderLabel, orderInput);
