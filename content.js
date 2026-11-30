@@ -1,3 +1,6 @@
+const MIN_FOLDER_NAME_LENGTH = 3;
+const MAX_FOLDER_NAME_LENGTH = 50;
+
 function injectStyles(platform) {
     const stylesheetPaths = ['styles.css', `platforms/${platform.id}.css`];
     return Promise.all(stylesheetPaths.map(async path => {
@@ -607,6 +610,12 @@ function addFolderIfNotExists(folderName, color, oldValue = null, order = null) 
             return;
         }
 
+        const nameLengthError = getFolderNameLengthError(trimmedName);
+        if (nameLengthError) {
+            alert(nameLengthError);
+            return;
+        }
+
         if (normalizedOrder < 0 || normalizedOrder >= maxFolderCount) {
             alert(`Please choose an order between 1 and ${maxFolderCount}.`);
             return;
@@ -643,6 +652,16 @@ function addFolderIfNotExists(folderName, color, oldValue = null, order = null) 
         folders.folders = folderList.map((folder, index) => ({ ...folder, order: index }));
         syncFolders(folders);
     });
+}
+
+function getFolderNameLengthError(name) {
+    if (name.length < MIN_FOLDER_NAME_LENGTH) {
+        return `Folder name must be at least ${MIN_FOLDER_NAME_LENGTH} characters.`;
+    }
+    if (name.length > MAX_FOLDER_NAME_LENGTH) {
+        return `Folder name must be no more than ${MAX_FOLDER_NAME_LENGTH} characters.`;
+    }
+    return null;
 }
 
 function addPromptToFolder(folderName, prompt, folders) {
@@ -697,6 +716,12 @@ function showFolderModal(folderName = '', color = '#262626', oldValue = '', orde
                 return;
             }
 
+            const nameLengthError = getFolderNameLengthError(name);
+            if (nameLengthError) {
+                alert(nameLengthError);
+                return;
+            }
+
             if (! Number.isInteger(orderValue) || orderValue < 1 || orderValue > validFolderCount) {
                 alert(`Please choose an order between 1 and ${validFolderCount}.`);
                 return;
@@ -729,9 +754,13 @@ function showFolderModal(folderName = '', color = '#262626', oldValue = '', orde
         input.placeholder = 'e.g. Writing prompts';
         input.id = 'prompt-folder-input';
         input.value = folderName;
+        input.maxLength = MAX_FOLDER_NAME_LENGTH;
         input.setAttribute('data-old-value', oldValue || folderName);
         input.autofocus = true;
-        nameField.append(nameLabel, input);
+        const nameHint = document.createElement('span');
+        nameHint.className = 'db-prompt-modal-hint';
+        nameHint.textContent = `Use ${MIN_FOLDER_NAME_LENGTH}-${MAX_FOLDER_NAME_LENGTH} characters.`;
+        nameField.append(nameLabel, input, nameHint);
 
         const orderField = document.createElement('div');
         orderField.className = 'db-prompt-modal-field';

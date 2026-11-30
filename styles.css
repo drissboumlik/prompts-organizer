@@ -379,6 +379,11 @@
     font-weight: 550;
 }
 
+.db-prompt-modal-hint {
+    color: #89948e;
+    font-size: 0.75rem;
+}
+
 #db-prompt-modal .db-prompt-modal-input {
     box-sizing: border-box;
     width: 100%;
