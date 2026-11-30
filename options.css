@@ -1,102 +1,338 @@
-/* app.css */
+@font-face {
+  font-family: Inter;
+  src: url("assets/fonts/Inter-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f5f7f6;
+  background: #171c1a;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --border: rgb(255 255 255 / 9%);
+  --text-muted: #a7b0ac;
+  --accent: #16866d;
+  --accent-hover: #1b9c7e;
+  --focus: #65d8b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #1f2937;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-width: 320px;
+  min-height: 100vh;
   margin: 0;
-  padding: 2rem;
-  color: #111827;
+  padding: 32px clamp(18px, 5vw, 64px) 40px;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgb(22 134 109 / 12%), transparent 36rem),
+    #171c1a;
 }
 
 .container {
-  max-width: 800px;
+  width: min(100%, 980px);
   margin: 0 auto;
 }
 
-h1 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  font-weight: bold;
-  color: #fff;
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
 }
 
-label {
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5f7f6;
+  font-size: 0.9rem;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.brand-icon {
   display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 500;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 10px;
+  box-shadow: 0 5px 16px rgb(0 0 0 / 20%);
+}
+
+.storage-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgb(65 185 154 / 19%);
+  border-radius: 999px;
+  background: rgb(22 134 109 / 10%);
+  color: #b7d9ce;
+  font-size: 0.72rem;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #55c5a3;
+  box-shadow: 0 0 10px rgb(85 197 163 / 55%);
+}
+
+.page-intro {
+  padding: 46px 0 24px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: #69c6a9;
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+}
+
+h1,
+h2,
+.page-intro p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 8px;
+  font-size: clamp(1.7rem, 4vw, 2.15rem);
+  font-weight: 680;
+  letter-spacing: -0.05em;
+}
+
+.page-intro > p:last-child {
+  max-width: 600px;
+  margin-bottom: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.editor-card {
+  overflow: hidden;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #222825, #1d2321);
+  box-shadow: 0 18px 48px rgb(0 0 0 / 24%);
+}
+
+.editor-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.editor-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.format-badge {
+  padding: 4px 8px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 6px;
+  background: rgb(0 0 0 / 15%);
+  color: #b6c0bb;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
 }
 
 textarea {
-  max-width: 100%;
-  min-height: 100px;
+  display: block;
   width: 100%;
-  height: calc(100vh - 200px);
-  padding: 1rem;
-  font-family: monospace;
-  font-size: 0.95rem;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  background-color: #111827;
-  color: #ffffff;
-  box-sizing: border-box;
-  transition: border 0.2s, box-shadow 0.2s;
+  min-height: 360px;
+  height: min(58vh, 680px);
+  resize: vertical;
+  padding: 17px 18px;
+  border: 1px solid #343d39;
+  border-radius: 9px;
+  outline: none;
+  background: #151918;
+  color: #e4e9e6;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  tab-size: 2;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+textarea::placeholder {
+  color: #74807a;
 }
 
 textarea:focus {
-  border-color: #3b82f6;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: #41b99a;
+  box-shadow: 0 0 0 3px rgb(65 185 154 / 18%);
+}
+
+.editor-help {
+  margin: 9px 0 0;
+  color: #8f9a94;
+  font-size: 0.73rem;
+  line-height: 1.5;
 }
 
 .actions {
   display: flex;
-  justify-content: center;
   align-items: center;
-  margin-top: 1rem;
-  gap: 5px
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgb(255 255 255 / 8%);
 }
 
-button {
-  color: #ffffff;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: 6px;
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #f5f7f6;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 620;
+  text-decoration: none;
   cursor: pointer;
-  font-size: 0.95rem;
-  transition: background-color 0.2s;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
+.button svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button:focus-visible,
+.restore-button:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
 
 .save-button {
-  background-color: #10b981;
-  &:hover {
-    background-color: #059669;
-  }
+  background: linear-gradient(135deg, #16866d, #126e5a);
+  box-shadow: 0 4px 12px rgb(15 110 88 / 18%);
 }
 
-.backup-button {
-  background-color: #3b82f6;
-  &:hover {
-    background-color: #1c6bea;
-  }
+.save-button:hover {
+  background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+}
+
+.secondary-button {
+  border-color: #3c4541;
+  background: #252b29;
+  color: #dce3df;
+}
+
+.secondary-button:hover {
+  border-color: #4a5751;
+  background: #303936;
 }
 
 .restore-button {
-  display: inline-block;
-  background-color: #f59e0b;
-  color: #ffffff;
-  padding: 0;
-  border: none;
-  border-radius: 6px;
-  font-size: 0.95rem;
-  transition: background-color 0.2s;
-  text-align: center;
-  &:hover {
-    background-color: #d78c0a;
+  position: relative;
+}
+
+#restore-backup {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.page-footnote {
+  margin: 14px 2px 0;
+  color: #89948e;
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 20px 16px 28px;
   }
-  
-  label {
-    padding: 0.5rem 1rem;
-    margin: 0 !important;
-    cursor: pointer;
+
+  .page-header {
+    align-items: flex-start;
+  }
+
+  .storage-badge {
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 0.65rem;
+  }
+
+  .page-intro {
+    padding-top: 34px;
+  }
+
+  .editor-card {
+    padding: 16px;
+  }
+
+  textarea {
+    min-height: 300px;
+    height: 52vh;
+    padding: 13px;
+    font-size: 0.76rem;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .button {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    font-size: 0.75rem;
   }
 }
