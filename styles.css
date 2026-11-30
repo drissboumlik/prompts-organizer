@@ -245,6 +245,22 @@
     min-width: 0;
 }
 
+.db-folder-order {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-width: 22px;
+    min-height: 22px;
+    padding: 0 5px;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 12%);
+    color: #f5f7f6;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
 .db-folder-prompt-count {
     flex-shrink: 0;
     padding: 2px 7px;

@@ -439,9 +439,13 @@ function renderFolders(animateInitialVisibility = false) {
                 const title = document.createElement('span');
                 title.className = 'pointer db-folder-title';
                 title.setAttribute('data-folderName', folder.folderName)
+                const folderOrder = document.createElement('span');
+                folderOrder.className = 'db-folder-order';
+                folderOrder.textContent = `#${folder.order + 1}`;
+                folderOrder.title = `Folder order: ${folder.order + 1}`;
                 const folderName = document.createElement('span');
                 folderName.className = 'db-folder-name';
-                folderName.textContent = `${folder.order + 1}- ${folder.folderName}`;
+                folderName.textContent = folder.folderName;
                 const promptCount = document.createElement('span');
                 promptCount.className = 'db-folder-prompt-count';
                 promptCount.textContent = String(folder.prompts.length);
@@ -450,7 +454,7 @@ function renderFolders(animateInitialVisibility = false) {
                     `${folder.prompts.length} ${folder.prompts.length === 1 ? 'prompt' : 'prompts'}`
                 );
                 promptCount.title = `${folder.prompts.length} ${folder.prompts.length === 1 ? 'prompt' : 'prompts'}`;
-                title.append(folderName, promptCount);
+                title.append(folderOrder, folderName, promptCount);
                 const editFolderNameBtn = document.createElement('button');
                 editFolderNameBtn.type = 'button';
                 editFolderNameBtn.className = 'pointer db-action-button';
