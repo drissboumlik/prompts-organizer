@@ -214,7 +214,7 @@ function showFolderPicker(folders, callback) {
         text.textContent = folder.folderName;
         const label = document.createElement('label');
         label.className = 'po--folder-list-modal-btn';
-        label.setAttribute('for', `folder-${folder.folderName}`);
+        label.setAttribute('for', `po--folder-${folder.folderName}`);
         label.addEventListener('mouseover', () => {
             label.style.backgroundColor = folder.color || DEFAULT_FOLDER_COLOR;
         });
