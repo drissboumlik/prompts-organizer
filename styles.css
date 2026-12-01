@@ -727,6 +727,11 @@
     background: rgb(250 80 15 / 22%);
     color: #fa500f;
 }
+
+.po--platform-icon-perplexity {
+    border-color: rgb(78 153 163 / 30%);
+    background: rgb(78 153 163 / 22%);
+    color: #4e99a3;
 }
 
 .po--prompt-item-link:hover {

@@ -1,0 +1,9 @@
+.po--perplexity-chat-item .po--perplexity-action-slot {
+    align-items: center;
+}
+
+.po--perplexity-action-slot > .po--folder-icon {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+}
