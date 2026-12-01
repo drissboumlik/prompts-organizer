@@ -55,8 +55,11 @@
                         || item;
                     const linkElement = item.querySelector('a[href*="/c/"]');
                     const chatActionsButton = item.querySelector('button[aria-label="Chat actions"]');
-                    const actionSlot = chatActionsButton?.closest('[class*="actionSlot"]');
+                    const actionSlot = chatActionsButton?.closest('[class*="actionSlot"]')
+                        || chatActionsButton?.closest('[data-dropdown-overlay-side]')?.parentElement;
                     if (!linkElement || !actionSlot) return null;
+
+                    actionSlot.classList.add('db-chatgpt-action-slot');
 
                     return {
                         item,
