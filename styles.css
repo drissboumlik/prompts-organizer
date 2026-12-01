@@ -38,6 +38,13 @@
         position: absolute;
         left: -74px;
         top: 50px;
+        opacity: 0.2;
+        transition: opacity 160ms ease;
+    }
+
+    .db-toggle-folder-wrapper:hover,
+    &.visible .db-toggle-folder-wrapper {
+        opacity: 1;
     }
 
     .db-folder-tab {
