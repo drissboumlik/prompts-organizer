@@ -723,9 +723,10 @@
 }
 
 .po--platform-icon-mistral {
-    border-color: rgb(255 179 79 / 30%);
-    background: rgb(190 112 34 / 22%);
-    color: #ffc16b;
+    border-color: rgb(250 80 15 / 30%);
+    background: rgb(250 80 15 / 22%);
+    color: #fa500f;
+}
 }
 
 .po--prompt-item-link:hover {
