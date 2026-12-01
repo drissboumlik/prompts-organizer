@@ -296,9 +296,98 @@ textarea:focus {
   white-space: nowrap;
 }
 
+.po--notifications {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  width: min(380px, calc(100vw - 32px));
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.po--notification {
+  position: relative;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  padding: 14px 18px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #252b29, #1d2321);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 35%);
+  color: #e8efeb;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.po--notification-hiding {
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.po--notification-indicator {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  place-items: center;
+  border: 1px solid rgb(101 216 184 / 25%);
+  border-radius: 50%;
+  background: rgb(22 134 109 / 18%);
+  color: #65d8b8;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+.po--notification-error .po--notification-indicator {
+  border-color: rgb(255 123 123 / 28%);
+  background: rgb(176 54 54 / 18%);
+  color: #ff9a9a;
+}
+
+.po--notification-message {
+  min-width: 0;
+}
+
+.po--notification-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #16866d, #65d8b8);
+  transform: scaleX(1);
+  transform-origin: left center;
+  animation: po--notification-countdown 10s linear forwards;
+}
+
+.po--notification-error .po--notification-progress {
+  background: linear-gradient(90deg, #b03636, #ff9a9a);
+}
+
+@keyframes po--notification-countdown {
+  to {
+    transform: scaleX(0);
+  }
+}
+
 @media (max-width: 520px) {
   body {
     padding: 20px 16px 28px;
+  }
+
+  .po--notifications {
+    top: 12px;
+    right: 12px;
+    width: calc(100vw - 24px);
   }
 
   .po--page-header {

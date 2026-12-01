@@ -1,5 +1,37 @@
 document.addEventListener('DOMContentLoaded', () => {
   const textarea = document.getElementById('po--folders');
+  const notifications = document.getElementById('po--notifications');
+  const notificationDuration = 10000;
+
+  const showNotification = (message, type = 'success') => {
+    const notification = document.createElement('div');
+    notification.className = `po--notification po--notification-${type}`;
+    notification.setAttribute('role', type === 'error' ? 'alert' : 'status');
+
+    const indicator = document.createElement('span');
+    indicator.className = 'po--notification-indicator';
+    indicator.setAttribute('aria-hidden', 'true');
+    indicator.textContent = type === 'error' ? '!' : '\u2713';
+
+    const text = document.createElement('span');
+    text.className = 'po--notification-message';
+    text.textContent = message;
+
+    const progress = document.createElement('span');
+    progress.className = 'po--notification-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    progress.style.animationDuration = `${notificationDuration}ms`;
+
+    notification.append(indicator, text, progress);
+    notifications.appendChild(notification);
+
+    window.setTimeout(() => {
+      notification.classList.add('po--notification-hiding');
+      notification.addEventListener('transitionend', () => notification.remove(), { once: true });
+      window.setTimeout(() => notification.remove(), 300);
+    }, notificationDuration);
+  };
+
   // Load from storage
   chrome.storage.local.get('folders', (result) => {
     const folders = result.folders || {};
@@ -12,10 +44,14 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       const folders = JSON.parse(textarea.value);
       chrome.storage.local.set({ folders }, () => {
-        alert('Folders saved successfully!');
+        if (chrome.runtime.lastError) {
+          showNotification('Could not save folders. Please try again.', 'error');
+          return;
+        }
+        showNotification('Folders saved successfully.');
       });
     } catch (e) {
-      alert('Invalid JSON. Please check your input.');
+      showNotification('Invalid JSON. Please check your input.', 'error');
     }
   });
   
@@ -42,9 +78,9 @@ document.addEventListener('DOMContentLoaded', () => {
       a.click();
 
       URL.revokeObjectURL(url);
-      alert("Data saved successfully! Check your downloads directory");
+      showNotification('Backup downloaded successfully.');
     } catch (e) {
-      alert('Invalid JSON. Please check your input.');
+      showNotification('Invalid JSON. Please check your input.', 'error');
     }
   });
 
@@ -58,10 +94,13 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const json = JSON.parse(e.target.result); // Validate JSON
         textarea.value = JSON.stringify(json, null, 2);
-        alert('Data loaded successfully!');
+        showNotification('Backup loaded into the editor.');
       } catch (err) {
-        alert('Invalid JSON file.');
+        showNotification('Invalid JSON file.', 'error');
       }
+    };
+    reader.onerror = () => {
+      showNotification('Could not read the selected backup file.', 'error');
     };
     reader.readAsText(file);
   });
