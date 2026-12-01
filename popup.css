@@ -30,20 +30,20 @@ body {
     #171c1a;
 }
 
-.container {
+.po--container {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-.brand {
+.po--brand {
   display: flex;
   align-items: center;
   gap: 11px;
   padding: 2px 1px;
 }
 
-.brand-icon {
+.po--brand-icon {
   display: block;
   width: 38px;
   height: 38px;
@@ -52,24 +52,24 @@ body {
   box-shadow: 0 5px 16px rgb(0 0 0 / 20%);
 }
 
-.brand-name,
-.brand-caption {
+.po--brand-name,
+.po--brand-caption {
   margin: 0;
 }
 
-.brand-name {
+.po--brand-name {
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-.brand-caption {
+.po--brand-caption {
   margin-top: 3px;
   color: var(--text-muted);
   font-size: 0.73rem;
 }
 
-.popup-card {
+.po--popup-card {
   padding: 20px;
   border: 1px solid rgb(255 255 255 / 9%);
   border-radius: 13px;
@@ -77,7 +77,7 @@ body {
   box-shadow: 0 12px 30px rgb(0 0 0 / 22%);
 }
 
-.card-mark {
+.po--card-mark {
   display: grid;
   width: 42px;
   height: 42px;
@@ -88,7 +88,7 @@ body {
   color: #82e0c3;
 }
 
-.card-mark svg {
+.po--card-mark svg {
   width: 22px;
   height: 22px;
 }
@@ -101,14 +101,14 @@ h1 {
   line-height: 1.3;
 }
 
-.card-description {
+.po--card-description {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.82rem;
   line-height: 1.55;
 }
 
-.open-button {
+.po--open-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -128,27 +128,27 @@ h1 {
   transition: background 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
-.open-button svg {
+.po--open-button svg {
   width: 18px;
   height: 18px;
 }
 
-.open-button:hover {
+.po--open-button:hover {
   transform: translateY(-1px);
   background: linear-gradient(135deg, #1b9c7e, #16866d);
   box-shadow: 0 7px 18px rgb(15 110 88 / 30%);
 }
 
-.open-button:active {
+.po--open-button:active {
   transform: translateY(0);
 }
 
-.open-button:focus-visible {
+.po--open-button:focus-visible {
   outline: 2px solid #65d8b8;
   outline-offset: 3px;
 }
 
-.privacy-note {
+.po--privacy-note {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -158,7 +158,7 @@ h1 {
   font-size: 0.7rem;
 }
 
-.privacy-note svg {
+.po--privacy-note svg {
   width: 15px;
   height: 15px;
   color: #65b99f;

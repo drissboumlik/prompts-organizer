@@ -1,9 +1,9 @@
-.db-chatgpt-action-slot:has(> .db-folder-icon) {
+.po--chatgpt-action-slot:has(> .po--folder-icon) {
     width: 76px !important;
 }
 
 @media (hover: none) {
-    .db-chatgpt-action-slot:has(> .db-folder-icon) {
+    .po--chatgpt-action-slot:has(> .po--folder-icon) {
         width: auto !important;
     }
 }

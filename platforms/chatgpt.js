@@ -34,7 +34,7 @@
             icon.setAttribute('viewBox', '0 0 24 24');
             icon.setAttribute('role', 'img');
             icon.setAttribute('aria-label', 'ChatGPT chat');
-            icon.classList.add('db-platform-icon', 'db-platform-icon-chatgpt');
+            icon.classList.add('po--platform-icon', 'po--platform-icon-chatgpt');
 
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', 'M4 5.5h16v12H9l-5 4v-16Z');
@@ -49,7 +49,7 @@
         getChatEntries() {
             return [...document.querySelectorAll('[data-sidebar-cycle-item]')]
                 .map((item) => {
-                    if (item.closest('#db-folder-wrapper')) return null;
+                    if (item.closest('#po--folder-wrapper')) return null;
                     const conversationElement = item.querySelector('[data-sidebar-archive-chatgpt-id]')
                         || item.closest('[data-sidebar-chatgpt-conversation-key]')
                         || item;
@@ -59,7 +59,7 @@
                         || chatActionsButton?.closest('[data-dropdown-overlay-side]')?.parentElement;
                     if (!linkElement || !actionSlot) return null;
 
-                    actionSlot.classList.add('db-chatgpt-action-slot');
+                    actionSlot.classList.add('po--chatgpt-action-slot');
 
                     return {
                         item,

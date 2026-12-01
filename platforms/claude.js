@@ -34,7 +34,7 @@
             icon.setAttribute('viewBox', '0 0 24 24');
             icon.setAttribute('role', 'img');
             icon.setAttribute('aria-label', 'Claude chat');
-            icon.classList.add('db-platform-icon', 'db-platform-icon-claude');
+            icon.classList.add('po--platform-icon', 'po--platform-icon-claude');
 
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', 'M12 2.5 14 10l7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2 2-7.5Z');
@@ -46,7 +46,7 @@
         getChatEntries() {
             return [...document.querySelectorAll('a[href*="/chat/"]')]
                 .map((linkElement) => {
-                    if (linkElement.closest('#db-folder-wrapper, .db-prompt-item-wrapper')) return null;
+                    if (linkElement.closest('#po--folder-wrapper, .po--prompt-item-wrapper')) return null;
                     const item = linkElement.closest(
                         '[data-row-key^="chat:"], [data-select-row-key^="chat:"], tr[data-clickable]'
                     );

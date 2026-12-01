@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const textarea = document.getElementById('folders');
+  const textarea = document.getElementById('po--folders');
   // Load from storage
   chrome.storage.local.get('folders', (result) => {
     const folders = result.folders || {};
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Save to storage
-  const saveButton = document.getElementById('save-button');
+  const saveButton = document.getElementById('po--save-button');
   saveButton.addEventListener('click', () => {
     try {
       const folders = JSON.parse(textarea.value);
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   
-  const downloadButton = document.getElementById('backup-button');
+  const downloadButton = document.getElementById('po--backup-button');
   downloadButton.addEventListener('click', () => {
     try {
       const folders = JSON.parse(textarea.value); // Validate JSON
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  const uploadInput = document.getElementById('restore-backup');
+  const uploadInput = document.getElementById('po--restore-backup');
   uploadInput.addEventListener('change', (event) => {
     const file = event.target.files[0];
     if (!file) return;

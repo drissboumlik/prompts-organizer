@@ -34,7 +34,7 @@
             icon.setAttribute('viewBox', '0 0 24 24');
             icon.setAttribute('role', 'img');
             icon.setAttribute('aria-label', 'DeepSeek chat');
-            icon.classList.add('db-platform-icon', 'db-platform-icon-deepseek');
+            icon.classList.add('po--platform-icon', 'po--platform-icon-deepseek');
 
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', 'M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17Zm-3.5 8.5h7M12 8.5v7');
@@ -49,12 +49,12 @@
         getChatEntries() {
             return [...document.querySelectorAll('a[href*="/a/chat/s/"]')]
                 .map((linkElement) => {
-                    if (linkElement.closest('#db-folder-wrapper, .db-prompt-item-wrapper')) return null;
+                    if (linkElement.closest('#po--folder-wrapper, .po--prompt-item-wrapper')) return null;
 
                     const menuButton = linkElement.querySelector('[role="button"]');
                     const menuContainer = menuButton?.parentElement;
                     if (!menuContainer || !this.getChatId(linkElement.getAttribute('href'))) return null;
-                    linkElement.classList.add('db-deepseek-chat-item');
+                    linkElement.classList.add('po--deepseek-chat-item');
 
                     const name = [...linkElement.children]
                         .filter(child => child !== menuContainer)

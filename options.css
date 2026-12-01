@@ -34,12 +34,12 @@ body {
     #171c1a;
 }
 
-.container {
+.po--container {
   width: min(100%, 980px);
   margin: 0 auto;
 }
 
-.page-header {
+.po--page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -48,7 +48,7 @@ body {
   border-bottom: 1px solid rgb(255 255 255 / 8%);
 }
 
-.brand {
+.po--brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -59,7 +59,7 @@ body {
   text-decoration: none;
 }
 
-.brand-icon {
+.po--brand-icon {
   display: block;
   width: 36px;
   height: 36px;
@@ -68,7 +68,7 @@ body {
   box-shadow: 0 5px 16px rgb(0 0 0 / 20%);
 }
 
-.storage-badge {
+.po--storage-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -83,7 +83,7 @@ body {
   white-space: nowrap;
 }
 
-.status-dot {
+.po--status-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -91,11 +91,11 @@ body {
   box-shadow: 0 0 10px rgb(85 197 163 / 55%);
 }
 
-.page-intro {
+.po--page-intro {
   padding: 46px 0 24px;
 }
 
-.eyebrow {
+.po--eyebrow {
   margin: 0 0 10px;
   color: #69c6a9;
   font-size: 0.68rem;
@@ -105,7 +105,7 @@ body {
 
 h1,
 h2,
-.page-intro p {
+.po--page-intro p {
   margin-top: 0;
 }
 
@@ -116,7 +116,7 @@ h1 {
   letter-spacing: -0.05em;
 }
 
-.page-intro > p:last-child {
+.po--page-intro > p:last-child {
   max-width: 600px;
   margin-bottom: 0;
   color: var(--text-muted);
@@ -124,7 +124,7 @@ h1 {
   line-height: 1.65;
 }
 
-.editor-card {
+.po--editor-card {
   overflow: hidden;
   padding: 22px;
   border: 1px solid var(--border);
@@ -133,7 +133,7 @@ h1 {
   box-shadow: 0 18px 48px rgb(0 0 0 / 24%);
 }
 
-.editor-heading {
+.po--editor-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -148,13 +148,13 @@ h2 {
   letter-spacing: -0.015em;
 }
 
-.editor-heading p {
+.po--editor-heading p {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.78rem;
 }
 
-.format-badge {
+.po--format-badge {
   padding: 4px 8px;
   border: 1px solid rgb(255 255 255 / 10%);
   border-radius: 6px;
@@ -194,14 +194,14 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgb(65 185 154 / 18%);
 }
 
-.editor-help {
+.po--editor-help {
   margin: 9px 0 0;
   color: #8f9a94;
   font-size: 0.73rem;
   line-height: 1.5;
 }
 
-.actions {
+.po--actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -211,7 +211,7 @@ textarea:focus {
   border-top: 1px solid rgb(255 255 255 / 8%);
 }
 
-.button {
+.po--button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -229,47 +229,47 @@ textarea:focus {
   transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.button svg {
+.po--button svg {
   width: 17px;
   height: 17px;
   flex: 0 0 auto;
 }
 
-.button:active {
+.po--button:active {
   transform: translateY(1px);
 }
 
-.button:focus-visible,
-.restore-button:focus-within {
+.po--button:focus-visible,
+.po--restore-button:focus-within {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
-.save-button {
+.po--save-button {
   background: linear-gradient(135deg, #16866d, #126e5a);
   box-shadow: 0 4px 12px rgb(15 110 88 / 18%);
 }
 
-.save-button:hover {
+.po--save-button:hover {
   background: linear-gradient(135deg, var(--accent-hover), var(--accent));
 }
 
-.secondary-button {
+.po--secondary-button {
   border-color: #3c4541;
   background: #252b29;
   color: #dce3df;
 }
 
-.secondary-button:hover {
+.po--secondary-button:hover {
   border-color: #4a5751;
   background: #303936;
 }
 
-.restore-button {
+.po--restore-button {
   position: relative;
 }
 
-#restore-backup {
+#po--restore-backup {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -279,14 +279,14 @@ textarea:focus {
   white-space: nowrap;
 }
 
-.page-footnote {
+.po--page-footnote {
   margin: 14px 2px 0;
   color: #89948e;
   font-size: 0.74rem;
   line-height: 1.6;
 }
 
-.sr-only {
+.po--sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -301,21 +301,21 @@ textarea:focus {
     padding: 20px 16px 28px;
   }
 
-  .page-header {
+  .po--page-header {
     align-items: flex-start;
   }
 
-  .storage-badge {
+  .po--storage-badge {
     gap: 6px;
     padding: 0 8px;
     font-size: 0.65rem;
   }
 
-  .page-intro {
+  .po--page-intro {
     padding-top: 34px;
   }
 
-  .editor-card {
+  .po--editor-card {
     padding: 16px;
   }
 
@@ -326,11 +326,11 @@ textarea:focus {
     font-size: 0.76rem;
   }
 
-  .actions {
+  .po--actions {
     gap: 8px;
   }
 
-  .button {
+  .po--button {
     flex: 1 1 auto;
     padding: 0 10px;
     font-size: 0.75rem;

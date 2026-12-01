@@ -92,7 +92,7 @@ function createPlusIcon() {
     icon.setAttribute('viewBox', '0 0 24 24');
     icon.setAttribute('fill', 'none');
     icon.setAttribute('aria-hidden', 'true');
-    icon.classList.add('db-plus-icon');
+    icon.classList.add('po--plus-icon');
 
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', 'M12 5v14M5 12h14');
@@ -109,7 +109,7 @@ function createActionIcon(type) {
     icon.setAttribute('viewBox', '0 0 24 24');
     icon.setAttribute('fill', 'none');
     icon.setAttribute('aria-hidden', 'true');
-    icon.classList.add('db-action-icon');
+    icon.classList.add('po--action-icon');
 
     const paths = type === 'edit'
         ? [
@@ -141,7 +141,7 @@ function createSyncIcon() {
     icon.setAttribute('viewBox', '0 0 24 24');
     icon.setAttribute('fill', 'none');
     icon.setAttribute('aria-hidden', 'true');
-    icon.classList.add('db-sync-icon');
+    icon.classList.add('po--sync-icon');
 
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', 'M20 7v5h-5M4 17v-5h5m-4.1-3a8 8 0 0 1 13.2-2L20 12M4 12l1.9 5a8 8 0 0 0 13.2-2');
@@ -191,17 +191,17 @@ function addPromptToFolderAndSync(folders, prompt) {
 
 function showFolderPicker(folders, callback) {
     const overlay = document.createElement('div');
-    overlay.className = 'db-folder-list-modal-overlay';
+    overlay.className = 'po--folder-list-modal-overlay';
 
     const modal = document.createElement('form');
-    modal.className = 'db-folder-list-modal';
+    modal.className = 'po--folder-list-modal';
 
     const title = document.createElement('h2');
-    title.className = 'db-folder-list-modal-header';
+    title.className = 'po--folder-list-modal-header';
     title.textContent = 'Choose Folder';
 
     const description = document.createElement('p');
-    description.className = 'db-folder-list-modal-description';
+    description.className = 'po--folder-list-modal-description';
     description.textContent = 'Select one or more folders to add this prompt.';
     modal.append(title, description);
 
@@ -209,11 +209,11 @@ function showFolderPicker(folders, callback) {
         const checkbox = document.createElement('input');
         checkbox.type = 'checkbox';
         checkbox.setAttribute('data-folder-name', folder.folderName);
-        checkbox.id = `folder-${folder.folderName}`;
+        checkbox.id = `po--folder-${folder.folderName}`;
         const text = document.createElement('span');
         text.textContent = folder.folderName;
         const label = document.createElement('label');
-        label.className = 'db-folder-list-modal-btn';
+        label.className = 'po--folder-list-modal-btn';
         label.setAttribute('for', `folder-${folder.folderName}`);
         label.addEventListener('mouseover', () => {
             label.style.backgroundColor = folder.color || DEFAULT_FOLDER_COLOR;
@@ -249,7 +249,7 @@ function showFolderPicker(folders, callback) {
     });
     
     const buttonsContainer = document.createElement('div');
-    buttonsContainer.className = 'db-folder-list-modal-buttons';
+    buttonsContainer.className = 'po--folder-list-modal-buttons';
     buttonsContainer.appendChild(closeButton);
     buttonsContainer.appendChild(addButton);
     modal.appendChild(buttonsContainer);
@@ -284,11 +284,11 @@ function observeSidebarPrompts() {
     const platform = getActivePlatform();
     const processSidebarPrompts = () => {
         platform.getChatEntries().forEach(({ item, link, name, actionSlot }) => {
-            if (!link || !name || actionSlot.querySelector('.db-folder-icon')) return;
+            if (!link || !name || actionSlot.querySelector('.po--folder-icon')) return;
 
             const folderBtn = document.createElement('button');
             folderBtn.type = 'button';
-            folderBtn.className = 'db-folder-icon';
+            folderBtn.className = 'po--folder-icon';
             folderBtn.title = 'Add to Folder';
             folderBtn.setAttribute('aria-label', `Add ${name} to folder`);
             folderBtn.appendChild(createPlusIcon());
@@ -358,11 +358,11 @@ function renderFolders(animateInitialVisibility = false) {
 
     chrome.storage.local.get(['folders'], (result) => {
         let folders = getFoldersOrDefault(result?.folders);
-        const folderScrollTop = document.getElementById('db-folders-container')?.scrollTop ?? 0;
+        const folderScrollTop = document.getElementById('po--folders-container')?.scrollTop ?? 0;
 
-        document.getElementById('db-prompt-folder-btn')?.remove();
+        document.getElementById('po--prompt-folder-btn')?.remove();
         const button = document.createElement('button');
-        button.id = 'db-prompt-folder-btn';
+        button.id = 'po--prompt-folder-btn';
         button.textContent = 'New Folder';
         button.prepend(createPlusIcon());
         button.addEventListener('click', () => {
@@ -370,41 +370,41 @@ function renderFolders(animateInitialVisibility = false) {
             showFolderModal();
         });
 
-        document.getElementById('db-folder-wrapper')?.remove();
+        document.getElementById('po--folder-wrapper')?.remove();
         const foldersWrapper = document.createElement('div');
         foldersWrapper.innerHTML = '';
 
-        foldersWrapper.id = 'db-folder-wrapper';
-        foldersWrapper.className = 'db-folder-wrapper';
+        foldersWrapper.id = 'po--folder-wrapper';
+        foldersWrapper.className = 'po--folder-wrapper';
         if (!animateInitialVisibility && !folders.hidden) {
-            foldersWrapper.classList.add('visible');
+            foldersWrapper.classList.add('po--visible');
         }
         
         const toggleFolderWrapper = document.createElement('div');
-        toggleFolderWrapper.id = 'db-toggle-folder-wrapper';
-        toggleFolderWrapper.className = 'db-toggle-folder-wrapper';
+        toggleFolderWrapper.id = 'po--toggle-folder-wrapper';
+        toggleFolderWrapper.className = 'po--toggle-folder-wrapper';
 
         const folderTab = document.createElement('div');
-        folderTab.className = 'db-folder-tab';
+        folderTab.className = 'po--folder-tab';
 
         const toggleButton = document.createElement('button');
         toggleButton.type = 'button';
-        toggleButton.className = 'db-folder-tab-toggle';
+        toggleButton.className = 'po--folder-tab-toggle';
         toggleButton.textContent = 'Folders';
         toggleButton.setAttribute('aria-expanded', String(!folders.hidden));
         toggleButton.addEventListener('click', () => {
-            foldersWrapper.classList.toggle('visible');
-            toggleButton.setAttribute('aria-expanded', String(foldersWrapper.classList.contains('visible')));
+            foldersWrapper.classList.toggle('po--visible');
+            toggleButton.setAttribute('aria-expanded', String(foldersWrapper.classList.contains('po--visible')));
             chrome.storage.local.get(['folders'], (result) => {
                 let folders = getFoldersOrDefault(result?.folders);
-                folders.hidden = ! foldersWrapper.classList.contains('visible');
+                folders.hidden = ! foldersWrapper.classList.contains('po--visible');
                 syncFolders(folders);
             });
         });
 
         const refreshButton = document.createElement('button');
         refreshButton.type = 'button';
-        refreshButton.className = 'db-folder-sync-button';
+        refreshButton.className = 'po--folder-sync-button';
         refreshButton.title = 'Sync folders';
         refreshButton.setAttribute('aria-label', 'Sync folders from other tabs');
         refreshButton.appendChild(createSyncIcon());
@@ -420,43 +420,43 @@ function renderFolders(animateInitialVisibility = false) {
         const isValidFoldersArray = Array.isArray(folders?.folders) && folders.folders.length > 0;
 
         const toggleFolderWrapperContainer = document.createElement('div');
-        toggleFolderWrapperContainer.id = 'db-folder-wrapper-container'
-        toggleFolderWrapperContainer.className = 'db-folder-wrapper-container'
+        toggleFolderWrapperContainer.id = 'po--folder-wrapper-container'
+        toggleFolderWrapperContainer.className = 'po--folder-wrapper-container'
         toggleFolderWrapperContainer.append(button)
         if (! isValidFoldersArray) {
             const noFoldersMessage = document.createElement('div');
-            noFoldersMessage.className = 'no-folders-message';
+            noFoldersMessage.className = 'po--no-folders-message';
             noFoldersMessage.textContent = "📂 No folders yet. Create one to get started!";
             toggleFolderWrapperContainer.appendChild(noFoldersMessage);
         } else {
             // 🆕 Show folders with prompts below
             const container = foldersWithPromptsContainer = document.createElement('div');
-            foldersWithPromptsContainer.id = 'db-folders';
+            foldersWithPromptsContainer.id = 'po--folders';
             const folderContainerParent = document.createElement('div');
-            folderContainerParent.id = 'db-folders-container'
+            folderContainerParent.id = 'po--folders-container'
             folderContainerParent.append(foldersWithPromptsContainer);
             toggleFolderWrapperContainer.append(folderContainerParent);
             folders.folders.forEach(folder => {
                 const folderDiv = document.createElement('div');
-                folderDiv.className = 'db-folder-item-container';
+                folderDiv.className = 'po--folder-item-container';
                 
                 // Folder header with toggle
                 const folderItem = document.createElement('div');
-                folderItem.className = 'db-folder-list-item';
+                folderItem.className = 'po--folder-list-item';
                 folderItem.style.backgroundColor = `rgb(from ${folder.color || DEFAULT_FOLDER_COLOR} r g b / ${FOLDER_BACKGROUND_OPACITY})`;
 
                 const title = document.createElement('span');
-                title.className = 'pointer db-folder-title';
+                title.className = 'po--pointer po--folder-title';
                 title.setAttribute('data-folderName', folder.folderName)
                 const folderOrder = document.createElement('span');
-                folderOrder.className = 'db-folder-order';
+                folderOrder.className = 'po--folder-order';
                 folderOrder.textContent = `#${folder.order + FOLDER_ORDER_START}`;
                 folderOrder.title = `Folder order: ${folder.order + FOLDER_ORDER_START}`;
                 const folderName = document.createElement('span');
-                folderName.className = 'db-folder-name';
+                folderName.className = 'po--folder-name';
                 folderName.textContent = folder.folderName;
                 const promptCount = document.createElement('span');
-                promptCount.className = 'db-folder-prompt-count';
+                promptCount.className = 'po--folder-prompt-count';
                 promptCount.textContent = String(folder.prompts.length);
                 promptCount.setAttribute(
                     'aria-label',
@@ -466,7 +466,7 @@ function renderFolders(animateInitialVisibility = false) {
                 title.append(folderOrder, folderName, promptCount);
                 const editFolderNameBtn = document.createElement('button');
                 editFolderNameBtn.type = 'button';
-                editFolderNameBtn.className = 'pointer db-action-button';
+                editFolderNameBtn.className = 'po--pointer po--action-button';
                 editFolderNameBtn.title = 'Edit folder';
                 editFolderNameBtn.setAttribute('aria-label', `Edit folder ${folder.folderName}`);
                 editFolderNameBtn.appendChild(createActionIcon('edit'));
@@ -487,7 +487,7 @@ function renderFolders(animateInitialVisibility = false) {
                 });
                 const trashIcon = document.createElement('button');
                 trashIcon.type = 'button';
-                trashIcon.className = 'pointer db-action-button db-delete-button';
+                trashIcon.className = 'po--pointer po--action-button po--delete-button';
                 trashIcon.title = 'Delete folder';
                 trashIcon.setAttribute('aria-label', `Delete folder ${folder.folderName}`);
                 trashIcon.appendChild(createActionIcon('delete'));
@@ -505,7 +505,7 @@ function renderFolders(animateInitialVisibility = false) {
                 });
                 
                 const folderActions = document.createElement('div');
-                folderActions.className = 'db-folder-actions';
+                folderActions.className = 'po--folder-actions';
                 folderActions.appendChild(editFolderNameBtn);
                 folderActions.appendChild(trashIcon);
 
@@ -514,25 +514,25 @@ function renderFolders(animateInitialVisibility = false) {
 
                 // Prompts container
                 const promptList = document.createElement('div');
-                promptList.className = `db-prompt-item ${folder.hidden ? 'hidden' : 'visible'}`;
+                promptList.className = `po--prompt-item ${folder.hidden ? 'po--hidden' : 'po--visible'}`;
 
                 folder.prompts.forEach(prompt => {
                     const link = document.createElement('a');
                     link.href = prompt.link;
                     link.target = '_blank';
                     link.rel = 'noopener noreferrer';
-                    link.className = 'db-prompt-item-link';
+                    link.className = 'po--prompt-item-link';
                     const platform = getPlatformForLink(prompt.link, prompt.platform);
                     if (platform?.createIcon) {
                         link.appendChild(platform.createIcon());
                     }
                     const promptName = document.createElement('span');
-                    promptName.className = 'db-prompt-item-title';
+                    promptName.className = 'po--prompt-item-title';
                     promptName.textContent = prompt.name;
                     link.appendChild(promptName);
                     const trashIcon = document.createElement('button');
                     trashIcon.type = 'button';
-                    trashIcon.className = 'pointer db-action-button db-delete-button';
+                    trashIcon.className = 'po--pointer po--action-button po--delete-button';
                     trashIcon.title = 'Remove prompt';
                     trashIcon.setAttribute('aria-label', `Remove prompt ${prompt.name}`);
                     trashIcon.appendChild(createActionIcon('delete'));
@@ -556,12 +556,12 @@ function renderFolders(animateInitialVisibility = false) {
                     });
                     
                     const promptWrapper = document.createElement('div');
-                    promptWrapper.className = 'db-prompt-item-wrapper';
+                    promptWrapper.className = 'po--prompt-item-wrapper';
 
                     if (areSameConversationLinks(window.location.href, prompt.link)) {
-                        promptWrapper.classList.add('active');
+                        promptWrapper.classList.add('po--active');
                     } else {
-                        promptWrapper.classList.remove('active');
+                        promptWrapper.classList.remove('po--active');
                     }
                     
                     promptWrapper.appendChild(link);
@@ -573,7 +573,7 @@ function renderFolders(animateInitialVisibility = false) {
 
                 title.addEventListener('click', () => {
                     folder.hidden = ! folder.hidden;
-                    promptList.classList.toggle('hidden', folder.hidden);
+                    promptList.classList.toggle('po--hidden', folder.hidden);
                     syncFolders(folders);
                 });
 
@@ -590,11 +590,11 @@ function renderFolders(animateInitialVisibility = false) {
         if (animateInitialVisibility && !folders.hidden) {
             requestAnimationFrame(() => {
                 if (foldersWrapper.isConnected) {
-                    foldersWrapper.classList.add('visible');
+                    foldersWrapper.classList.add('po--visible');
                 }
             });
         }
-        const folderListContainer = document.getElementById('db-folders-container');
+        const folderListContainer = document.getElementById('po--folders-container');
         if (folderListContainer) {
             folderListContainer.scrollTop = folderScrollTop;
         }
@@ -695,30 +695,30 @@ function showFolderModal(folderName = '', color = DEFAULT_FOLDER_COLOR, oldValue
             : Number(order) + FOLDER_ORDER_START;
 
         const overlay = document.createElement('div');
-        overlay.id = 'db-prompt-modal-overlay';
+        overlay.id = 'po--prompt-modal-overlay';
 
         const modal = document.createElement('form');
-        modal.id = 'db-prompt-modal';
+        modal.id = 'po--prompt-modal';
 
         const title = document.createElement('h2');
-        title.className = 'db-prompt-modal-title';
+        title.className = 'po--prompt-modal-title';
         title.textContent = oldValue ? 'Edit folder' : 'Create a folder';
 
         const description = document.createElement('p');
-        description.className = 'db-prompt-modal-description';
+        description.className = 'po--prompt-modal-description';
         description.textContent = 'Choose a name, color, and position for your folder.';
         modal.append(title, description);
         
         const createFolderBtn = document.createElement('button');
         createFolderBtn.type = 'submit';
         createFolderBtn.textContent = oldValue ? 'Save changes' : 'Create folder';
-        createFolderBtn.className = 'folder-form-submit-btn';
+        createFolderBtn.className = 'po--folder-form-submit-btn';
         modal.addEventListener('submit', (event) => {
             event.preventDefault();
-            const currentOldValue = document.getElementById('prompt-folder-input').getAttribute('data-old-value');
-            const name = document.getElementById('prompt-folder-input').value.trim();
-            const colorValue = document.getElementById('prompt-folder-color').value.trim();
-            const orderValue = Number(document.getElementById('prompt-folder-order').value);
+            const currentOldValue = document.getElementById('po--prompt-folder-input').getAttribute('data-old-value');
+            const name = document.getElementById('po--prompt-folder-input').value.trim();
+            const colorValue = document.getElementById('po--prompt-folder-color').value.trim();
+            const orderValue = Number(document.getElementById('po--prompt-folder-order').value);
 
             if (! name) {
                 alert('Please enter a folder name.');
@@ -742,45 +742,45 @@ function showFolderModal(folderName = '', color = DEFAULT_FOLDER_COLOR, oldValue
         const closeButton = document.createElement('button');
         closeButton.type = 'button';
         closeButton.textContent = 'Close';
-        closeButton.className = 'folder-form-close-btn';
+        closeButton.className = 'po--folder-form-close-btn';
         closeButton.addEventListener('click', () => {
             overlay.remove();
         });
         const buttonsContainer = document.createElement('div');
-        buttonsContainer.className = 'db-prompt-modal-buttons';
+        buttonsContainer.className = 'po--prompt-modal-buttons';
         buttonsContainer.appendChild(closeButton);
         buttonsContainer.appendChild(createFolderBtn);
 
         const nameField = document.createElement('div');
-        nameField.className = 'db-prompt-modal-field';
+        nameField.className = 'po--prompt-modal-field';
         const nameLabel = document.createElement('label');
-        nameLabel.htmlFor = 'prompt-folder-input';
+        nameLabel.htmlFor = 'po--prompt-folder-input';
         nameLabel.textContent = 'Folder name';
 
         const input = document.createElement('input');
         input.type = 'text';
-        input.className = 'db-prompt-modal-input';
+        input.className = 'po--prompt-modal-input';
         input.placeholder = 'e.g. Writing prompts';
-        input.id = 'prompt-folder-input';
+        input.id = 'po--prompt-folder-input';
         input.value = folderName;
         input.maxLength = MAX_FOLDER_NAME_LENGTH;
         input.setAttribute('data-old-value', oldValue || folderName);
         input.autofocus = true;
         const nameHint = document.createElement('span');
-        nameHint.className = 'db-prompt-modal-hint';
+        nameHint.className = 'po--prompt-modal-hint';
         nameHint.textContent = `Use ${MIN_FOLDER_NAME_LENGTH}-${MAX_FOLDER_NAME_LENGTH} characters.`;
         nameField.append(nameLabel, input, nameHint);
 
         const orderField = document.createElement('div');
-        orderField.className = 'db-prompt-modal-field';
+        orderField.className = 'po--prompt-modal-field';
         const orderLabel = document.createElement('label');
-        orderLabel.htmlFor = 'prompt-folder-order';
+        orderLabel.htmlFor = 'po--prompt-folder-order';
         orderLabel.textContent = 'Position';
 
         const orderInput = document.createElement('input');
         orderInput.type = 'number';
-        orderInput.className = 'db-prompt-modal-input';
-        orderInput.id = 'prompt-folder-order';
+        orderInput.className = 'po--prompt-modal-input';
+        orderInput.id = 'po--prompt-folder-order';
         orderInput.min = String(FOLDER_ORDER_START);
         orderInput.max = String(validFolderCount);
         orderInput.value = String(defaultOrder);
@@ -797,14 +797,14 @@ function showFolderModal(folderName = '', color = DEFAULT_FOLDER_COLOR, oldValue
         orderField.append(orderLabel, orderInput);
 
         const colorField = document.createElement('div');
-        colorField.className = 'db-prompt-modal-field db-prompt-modal-color-field';
+        colorField.className = 'po--prompt-modal-field po--prompt-modal-color-field';
         const colorLabel = document.createElement('label');
-        colorLabel.htmlFor = 'prompt-folder-color';
+        colorLabel.htmlFor = 'po--prompt-folder-color';
         colorLabel.textContent = 'Folder color';
 
         const colorInput = document.createElement('input');
         colorInput.type = 'color';
-        colorInput.id = 'prompt-folder-color';
+        colorInput.id = 'po--prompt-folder-color';
         colorInput.value = color;
         colorField.append(colorLabel, colorInput);
 
@@ -826,7 +826,7 @@ function showFolderModal(folderName = '', color = DEFAULT_FOLDER_COLOR, oldValue
 function injectAddToFolderButton() {
     const platform = getActivePlatform();
     const currentChat = platform?.getCurrentChat();
-    const existingButton = document.getElementById('db-add-to-folder-btn');
+    const existingButton = document.getElementById('po--add-to-folder-btn');
     if (!currentChat) {
         existingButton?.remove();
         return;
@@ -835,7 +835,7 @@ function injectAddToFolderButton() {
     existingButton?.remove();
 
     const button = document.createElement('button');
-    button.id = 'db-add-to-folder-btn';
+    button.id = 'po--add-to-folder-btn';
     button.dataset.conversationLink = currentChat.link;
     button.title = 'Add to Folder';
     button.setAttribute('aria-label', 'Add current chat to folder');

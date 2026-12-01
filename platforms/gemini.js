@@ -34,7 +34,7 @@
             icon.setAttribute('viewBox', '0 0 24 24');
             icon.setAttribute('role', 'img');
             icon.setAttribute('aria-label', 'Gemini chat');
-            icon.classList.add('db-platform-icon', 'db-platform-icon-gemini');
+            icon.classList.add('po--platform-icon', 'po--platform-icon-gemini');
 
             const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
             path.setAttribute('d', 'M12 2.5c1.4 5.2 3.3 7.1 8.5 8.5-5.2 1.4-7.1 3.3-8.5 8.5-1.4-5.2-3.3-7.1-8.5-8.5 5.2-1.4 7.1-3.3 8.5-8.5Z');
@@ -46,7 +46,7 @@
         getChatEntries() {
             return [...document.querySelectorAll('gem-nav-list-item[data-test-id="conversation"]')]
                 .map((item) => {
-                    if (item.closest('#db-folder-wrapper, .db-prompt-item-wrapper')) return null;
+                    if (item.closest('#po--folder-wrapper, .po--prompt-item-wrapper')) return null;
 
                     const linkElement = item.querySelector('a[href^="/app/"]');
                     const menuButton = item.querySelector('[data-test-id="actions-menu-button"]');
@@ -55,7 +55,7 @@
                         return null;
                     }
 
-                    actionSlot.classList.add('db-gemini-action-slot');
+                    actionSlot.classList.add('po--gemini-action-slot');
                     return {
                         item: linkElement,
                         link: this.normalizeLink(linkElement.getAttribute('href')),

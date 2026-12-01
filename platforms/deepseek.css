@@ -1,4 +1,4 @@
-.db-deepseek-chat-item > .db-folder-icon {
+.po--deepseek-chat-item > .po--folder-icon {
     position: absolute;
     top: 50%;
     right: 36px;
@@ -9,14 +9,14 @@
     transition: opacity 140ms ease;
 }
 
-.db-deepseek-chat-item:hover > .db-folder-icon,
-.db-deepseek-chat-item:focus-within > .db-folder-icon {
+.po--deepseek-chat-item:hover > .po--folder-icon,
+.po--deepseek-chat-item:focus-within > .po--folder-icon {
     opacity: 1;
     pointer-events: auto;
 }
 
 @media (hover: none) {
-    .db-deepseek-chat-item > .db-folder-icon {
+    .po--deepseek-chat-item > .po--folder-icon {
         opacity: 1;
         pointer-events: auto;
     }
