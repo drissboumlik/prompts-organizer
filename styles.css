@@ -722,6 +722,12 @@
     color: #b0b4ff;
 }
 
+.po--platform-icon-mistral {
+    border-color: rgb(255 179 79 / 30%);
+    background: rgb(190 112 34 / 22%);
+    color: #ffc16b;
+}
+
 .db-prompt-item-link:hover {
     text-decoration: underline;
     text-underline-offset: 3px;

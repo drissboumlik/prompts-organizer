@@ -2,13 +2,14 @@
   "manifest_version": 3,
   "name": "Prompts Organizer",
   "version": "1.1",
-  "description": "A Chrome extension to organize ChatGPT, Claude, DeepSeek, and Gemini chats into folders.",
+  "description": "A Chrome extension to organize ChatGPT, Claude, DeepSeek, Gemini, and Mistral chats into folders.",
   "permissions": ["storage", "scripting", "tabs"],
   "host_permissions": [
     "https://chatgpt.com/*",
     "https://claude.ai/*",
     "https://chat.deepseek.com/*",
-    "https://gemini.google.com/*"
+    "https://gemini.google.com/*",
+    "https://chat.mistral.ai/*"
   ],
   "options_ui": {
     "page": "options.html",
@@ -27,7 +28,8 @@
         "https://chatgpt.com/*",
         "https://claude.ai/*",
         "https://chat.deepseek.com/*",
-        "https://gemini.google.com/*"
+        "https://gemini.google.com/*",
+        "https://chat.mistral.ai/*"
       ],
       "js": [
         "constants.js",
@@ -35,6 +37,7 @@
         "platforms/claude.js",
         "platforms/deepseek.js",
         "platforms/gemini.js",
+        "platforms/mistral.js",
         "content.js"
       ]
     }
@@ -51,6 +54,7 @@
         "platforms/claude.css",
         "platforms/deepseek.css",
         "platforms/gemini.css",
+        "platforms/mistral.css",
         "assets/fonts/Inter-Variable.ttf"
       ],
       "matches": ["<all_urls>"]

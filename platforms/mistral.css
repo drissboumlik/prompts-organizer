@@ -1,0 +1,9 @@
+.po--mistral-chat-item .po--mistral-action-slot {
+    align-items: center;
+}
+
+.po--mistral-action-slot > .po--folder-icon {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+}
