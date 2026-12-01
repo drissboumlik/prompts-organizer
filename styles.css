@@ -734,6 +734,12 @@
     color: #4e99a3;
 }
 
+.po--platform-icon-copilot {
+    border-color: rgb(130 58 174 / 30%);
+    background: rgb(130 58 174 / 22%);
+    color: #823aae;
+}
+
 .po--prompt-item-link:hover {
     text-decoration: underline;
     text-underline-offset: 3px;

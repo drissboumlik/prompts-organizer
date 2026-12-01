@@ -1,0 +1,25 @@
+.po--copilot-action-slot {
+    align-items: center;
+}
+
+.po--copilot-action-slot > .po--folder-icon {
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 140ms ease;
+}
+
+.po--copilot-chat-item:hover > .po--folder-icon,
+.po--copilot-chat-item:focus-within > .po--folder-icon,
+.po--copilot-chat-active > .po--folder-icon {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (hover: none) {
+    .po--copilot-action-slot > .po--folder-icon {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}

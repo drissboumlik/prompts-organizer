@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Prompts Organizer",
   "version": "1.1",
-  "description": "A Chrome extension to organize ChatGPT, Claude, DeepSeek, Gemini, Mistral, and Perplexity chats into folders.",
+  "description": "A Chrome extension to organize ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, and Copilot chats into folders.",
   "permissions": ["storage", "scripting", "tabs"],
   "host_permissions": [
     "https://chatgpt.com/*",
@@ -11,7 +11,9 @@
     "https://gemini.google.com/*",
     "https://chat.mistral.ai/*",
     "https://www.perplexity.ai/*",
-    "https://perplexity.ai/*"
+    "https://perplexity.ai/*",
+    "https://copilot.com/*",
+    "https://copilot.microsoft.com/*"
   ],
   "options_ui": {
     "page": "options.html",
@@ -33,7 +35,9 @@
         "https://gemini.google.com/*",
         "https://chat.mistral.ai/*",
         "https://www.perplexity.ai/*",
-        "https://perplexity.ai/*"
+        "https://perplexity.ai/*",
+        "https://copilot.com/*",
+        "https://copilot.microsoft.com/*"
       ],
       "js": [
         "constants.js",
@@ -43,6 +47,7 @@
         "platforms/gemini.js",
         "platforms/mistral.js",
         "platforms/perplexity.js",
+        "platforms/copilot.js",
         "content.js"
       ]
     }
@@ -61,6 +66,7 @@
         "platforms/gemini.css",
         "platforms/mistral.css",
         "platforms/perplexity.css",
+        "platforms/copilot.css",
         "assets/fonts/Inter-Variable.ttf"
       ],
       "matches": ["<all_urls>"]

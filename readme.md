@@ -1,6 +1,6 @@
 # Prompts Organizer
 
-A Chrome extension designed to organize chats into folders on ChatGPT, Claude, DeepSeek, Gemini, Mistral, and Perplexity.
+A Chrome extension designed to organize chats into folders on ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, and Copilot.
 
 
 
@@ -23,7 +23,7 @@ The organizer enhances your AI chat experience by providing:
   - Add prompts into folders.
   - Delete prompts from folders.
   - Organize prompts efficiently.
-- **Multi-platform support**: Organize ChatGPT, Claude, DeepSeek, Gemini, Mistral, and Perplexity chats in the same folders.
+- **Multi-platform support**: Organize ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, and Copilot chats in the same folders.
 
 Platform-specific URL, DOM, and styling logic lives in `platforms/`. Each platform's CSS
 is loaded alongside the shared `styles.css`. To add another service, create an adapter
