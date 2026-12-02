@@ -48,6 +48,19 @@
         "platforms/mistral.js",
         "platforms/perplexity.js",
         "platforms/copilot.js",
+        "utils/dom.js",
+        "utils/icons.js",
+        "core/platform.js",
+        "core/model.js",
+        "core/storage.js",
+        "core/folder-service.js",
+        "ui/styles.js",
+        "ui/folder-picker.js",
+        "ui/folder-modal.js",
+        "ui/search-modal.js",
+        "ui/sidebar.js",
+        "ui/add-button.js",
+        "ui/folder-panel.js",
         "content.js"
       ]
     }
