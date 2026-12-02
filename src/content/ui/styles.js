@@ -2,7 +2,7 @@
     const PO = (globalThis.PromptOrganizer ??= {});
 
     async function inject(platform) {
-        const paths = ['styles.css', `platforms/${platform.id}.css`];
+        const paths = ['src/content/styles/styles.css', `src/content/platforms/${platform.id}.css`];
         const stylesheets = await Promise.all(paths.map(async path => {
             const response = await fetch(chrome.runtime.getURL(path));
             if (!response.ok) {

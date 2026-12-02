@@ -16,14 +16,14 @@
     "https://copilot.microsoft.com/*"
   ],
   "options_ui": {
-    "page": "options.html",
+    "page": "src/options/options.html",
     "open_in_tab": true
   },
   "action": {
-    "default_popup": "popup.html",
+    "default_popup": "src/popup/popup.html",
     "default_icon": {
-      "48": "icons/icon48.png",
-      "128": "icons/icon128.png"
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
     }
   },
   "content_scripts": [
@@ -40,46 +40,46 @@
         "https://copilot.microsoft.com/*"
       ],
       "js": [
-        "constants.js",
-        "platforms/chatgpt.js",
-        "platforms/claude.js",
-        "platforms/deepseek.js",
-        "platforms/gemini.js",
-        "platforms/mistral.js",
-        "platforms/perplexity.js",
-        "platforms/copilot.js",
-        "utils/dom.js",
-        "utils/icons.js",
-        "core/platform.js",
-        "core/model.js",
-        "core/storage.js",
-        "core/folder-service.js",
-        "ui/styles.js",
-        "ui/folder-picker.js",
-        "ui/folder-modal.js",
-        "ui/search-modal.js",
-        "ui/sidebar.js",
-        "ui/add-button.js",
-        "ui/folder-panel.js",
-        "content.js"
+        "src/content/constants.js",
+        "src/content/platforms/chatgpt.js",
+        "src/content/platforms/claude.js",
+        "src/content/platforms/deepseek.js",
+        "src/content/platforms/gemini.js",
+        "src/content/platforms/mistral.js",
+        "src/content/platforms/perplexity.js",
+        "src/content/platforms/copilot.js",
+        "src/content/utils/dom.js",
+        "src/content/utils/icons.js",
+        "src/content/core/platform.js",
+        "src/content/core/model.js",
+        "src/content/core/storage.js",
+        "src/content/core/folder-service.js",
+        "src/content/ui/styles.js",
+        "src/content/ui/folder-picker.js",
+        "src/content/ui/folder-modal.js",
+        "src/content/ui/search-modal.js",
+        "src/content/ui/sidebar.js",
+        "src/content/ui/add-button.js",
+        "src/content/ui/folder-panel.js",
+        "src/content/index.js"
       ]
     }
   ],
   "icons": {
-    "48": "icons/icon48.png",
-    "128": "icons/icon128.png"
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
   },
   "web_accessible_resources": [
     {
       "resources": [
-        "styles.css",
-        "platforms/chatgpt.css",
-        "platforms/claude.css",
-        "platforms/deepseek.css",
-        "platforms/gemini.css",
-        "platforms/mistral.css",
-        "platforms/perplexity.css",
-        "platforms/copilot.css",
+        "src/content/styles/styles.css",
+        "src/content/platforms/chatgpt.css",
+        "src/content/platforms/claude.css",
+        "src/content/platforms/deepseek.css",
+        "src/content/platforms/gemini.css",
+        "src/content/platforms/mistral.css",
+        "src/content/platforms/perplexity.css",
+        "src/content/platforms/copilot.css",
         "assets/fonts/Inter-Variable.ttf"
       ],
       "matches": ["<all_urls>"]

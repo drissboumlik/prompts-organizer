@@ -26,9 +26,9 @@ The organizer enhances your AI chat experience by providing:
 - **Search and filter**: Find organized chats by title or folder, and filter results by AI platform.
 - **Multi-platform support**: Organize ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, and Copilot chats in the same folders.
 
-Platform-specific URL, DOM, and styling logic lives in `platforms/`. Each platform's CSS
-is loaded alongside the shared `styles.css`. To add another service, create an adapter
-and stylesheet there, then register both in the manifest.
+Platform-specific URL, DOM, and styling logic lives in `src/content/platforms/`. Each
+platform's CSS is loaded alongside the shared `src/content/styles/styles.css`. To add
+another service, create an adapter and stylesheet there, then register both in the manifest.
 
 
 
