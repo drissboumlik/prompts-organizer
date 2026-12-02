@@ -47,19 +47,28 @@
         }
 
         getChatEntries() {
-            return [...document.querySelectorAll('[data-sidebar-cycle-item]')]
+            return [...document.querySelectorAll(
+                '[data-sidebar-cycle-item], li[class~="group/project-chat"]'
+            )]
                 .map((item) => {
                     if (item.closest('#po--folder-wrapper')) return null;
+                    const isProjectChat = item.matches('li[class~="group/project-chat"]');
                     const conversationElement = item.querySelector('[data-sidebar-archive-chatgpt-id]')
                         || item.closest('[data-sidebar-chatgpt-conversation-key]')
                         || item;
                     const linkElement = item.querySelector('a[href*="/c/"]');
-                    const chatActionsButton = item.querySelector('button[aria-label="Chat actions"]');
+                    const chatActionsButton = item.querySelector(
+                        'button[aria-label="Chat actions"], button[aria-label^="Actions for "]'
+                    );
                     const actionSlot = chatActionsButton?.closest('[class*="actionSlot"]')
-                        || chatActionsButton?.closest('[data-dropdown-overlay-side]')?.parentElement;
+                        || chatActionsButton?.closest('[data-dropdown-overlay-side]')?.parentElement
+                        || chatActionsButton?.parentElement;
                     if (!linkElement || !actionSlot) return null;
 
                     actionSlot.classList.add('po--chatgpt-action-slot');
+                    if (isProjectChat) {
+                        actionSlot.classList.add('po--chatgpt-project-action-slot');
+                    }
 
                     return {
                         item,
@@ -67,6 +76,7 @@
                         name: conversationElement?.getAttribute('aria-label')
                             || item.getAttribute('aria-label')
                             || item.querySelector('[data-thread-title-trigger]')?.textContent.trim()
+                            || linkElement.querySelector('.font-medium')?.textContent.trim()
                             || linkElement.textContent.trim(),
                         actionSlot,
                     };

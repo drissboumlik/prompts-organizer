@@ -2,6 +2,13 @@
     width: 76px !important;
 }
 
+.po--chatgpt-project-action-slot:has(> .po--folder-icon) {
+    width: auto !important;
+    /* flex-direction: row-reverse;
+    justify-content: flex-start; */
+    gap: 4px;
+}
+
 @media (hover: none) {
     .po--chatgpt-action-slot:has(> .po--folder-icon) {
         width: auto !important;
