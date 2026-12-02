@@ -44,17 +44,19 @@
         }
 
         getChatEntries() {
-            return [...document.querySelectorAll('[data-sidebar-session-row]')]
+            return [...document.querySelectorAll('[data-sidebar-session-row], [role="row"]')]
                 .map((item) => {
                     if (item.closest('#po--folder-wrapper, .po--prompt-item-wrapper')) return null;
 
-                    const linkElement = item.querySelector('a[href*="/session/"], a[href*="/search/"]');
+                    const chatLinks = [...item.querySelectorAll('a[href*="/session/"], a[href*="/search/"]')]
+                        .filter(link => this.getChatId(link.getAttribute('href')));
+                    const linkElement = chatLinks.find(link => link.textContent.trim()) || chatLinks[0];
                     if (!linkElement || !this.getChatId(linkElement.getAttribute('href'))) return null;
 
-                    const actionSlot = linkElement.parentElement
-                        ?.querySelector('[aria-label="Session actions"]')
-                        ?.parentElement
-                        || item.querySelector('[aria-label="Session actions"]')?.parentElement;
+                    const actionButton = item.querySelector(
+                        '[aria-label="Session actions"], [aria-label="Session options"]'
+                    );
+                    const actionSlot = actionButton?.parentElement;
                     if (!actionSlot) return null;
 
                     const name = linkElement.textContent.trim();
