@@ -201,6 +201,72 @@ textarea:focus {
   line-height: 1.5;
 }
 
+#po--restore-options {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 9px;
+  background: rgb(0 0 0 / 14%);
+}
+
+#po--restore-options[hidden] {
+  display: none;
+}
+
+.po--restore-summary,
+.po--restore-warnings,
+.po--restore-help {
+  margin: 0;
+  color: #b7c1bc;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.po--restore-warnings {
+  margin-top: 6px;
+}
+
+.po--restore-warning {
+  color: #f0c77c;
+}
+
+#po--restore-options fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin: 12px 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+#po--restore-options legend {
+  margin-bottom: 8px;
+  color: #e4e9e6;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+#po--restore-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #d3dad6;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+#po--restore-options input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent-hover);
+}
+
+.po--restore-help {
+  color: #89948e;
+  font-size: 0.72rem;
+}
+
 .po--actions {
   display: flex;
   align-items: center;
@@ -353,6 +419,12 @@ textarea:focus {
   color: #ff9a9a;
 }
 
+.po--notification-warning .po--notification-indicator {
+  border-color: rgb(240 199 124 / 28%);
+  background: rgb(176 128 54 / 18%);
+  color: #f0c77c;
+}
+
 .po--notification-message {
   min-width: 0;
 }
@@ -371,6 +443,10 @@ textarea:focus {
 
 .po--notification-error .po--notification-progress {
   background: linear-gradient(90deg, #b03636, #ff9a9a);
+}
+
+.po--notification-warning .po--notification-progress {
+  background: linear-gradient(90deg, #a77728, #f0c77c);
 }
 
 @keyframes po--notification-countdown {
