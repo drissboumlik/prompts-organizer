@@ -56,6 +56,13 @@
                         || item.querySelector('[data-row-menu-focus-rescue]');
                     if (!actionSlot) return null;
 
+                    if (
+                        item.matches('[data-select-row-key^="chat:"]')
+                        || linkElement.hasAttribute('data-row-link')
+                    ) {
+                        item.classList.add('po--claude-project-chat');
+                    }
+
                     return {
                         item,
                         link: this.normalizeLink(linkElement.getAttribute('href')),

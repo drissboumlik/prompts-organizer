@@ -1,0 +1,19 @@
+.po--claude-project-chat .po--folder-icon {
+    align-self: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 140ms ease;
+}
+
+.po--claude-project-chat:hover .po--folder-icon,
+.po--claude-project-chat:focus-within .po--folder-icon {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (hover: none) {
+    .po--claude-project-chat .po--folder-icon {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
