@@ -5,4 +5,13 @@ globalThis.PromptOrganizerConstants = Object.freeze({
     FOLDER_ORDER_START: 1,
     FOLDER_BACKGROUND_OPACITY: 0.5,
     PROMPT_BACKGROUND_OPACITY: 0.3,
+    PLATFORM_LABELS: {
+        chatgpt: 'ChatGPT',
+        claude: 'Claude',
+        deepseek: 'DeepSeek',
+        gemini: 'Gemini',
+        mistral: 'Mistral',
+        perplexity: 'Perplexity',
+        copilot: 'Copilot',
+    }
 });

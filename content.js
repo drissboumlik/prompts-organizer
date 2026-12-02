@@ -5,7 +5,11 @@ const {
     FOLDER_ORDER_START,
     FOLDER_BACKGROUND_OPACITY,
     PROMPT_BACKGROUND_OPACITY,
+    PLATFORM_LABELS,
 } = globalThis.PromptOrganizerConstants;
+
+let activeSearchQuery = '';
+let activePlatformFilter = 'all';
 
 function injectStyles(platform) {
     const stylesheetPaths = ['styles.css', `platforms/${platform.id}.css`];
@@ -73,6 +77,222 @@ function getFoldersOrDefault(foldersWrapper) {
     return normalized;
 }
 
+function showChatSearchModal(folders, triggerButton) {
+    const overlay = document.createElement('div');
+    overlay.className = 'po--search-modal-overlay';
+
+    const dialog = document.createElement('section');
+    dialog.className = 'po--search-modal';
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-labelledby', 'po--search-modal-title');
+    dialog.setAttribute('aria-describedby', 'po--search-modal-description');
+
+    const header = document.createElement('div');
+    header.className = 'po--search-modal-header';
+
+    const heading = document.createElement('div');
+    const title = document.createElement('h2');
+    title.id = 'po--search-modal-title';
+    title.className = 'po--search-modal-title';
+    title.textContent = 'Search your chats';
+    const description = document.createElement('p');
+    description.id = 'po--search-modal-description';
+    description.className = 'po--search-modal-description';
+    description.textContent = 'Find chats by title or folder, across your AI platforms.';
+    heading.append(title, description);
+
+    const closeButton = document.createElement('button');
+    closeButton.type = 'button';
+    closeButton.className = 'po--search-modal-close';
+    closeButton.textContent = 'Close';
+    closeButton.setAttribute('aria-label', 'Close search');
+    header.append(heading, closeButton);
+
+    const searchInput = document.createElement('input');
+    searchInput.type = 'search';
+    searchInput.className = 'po--search-modal-input';
+    searchInput.placeholder = 'Search chats or folders';
+    searchInput.setAttribute('aria-label', 'Search chats or folders');
+    searchInput.autocomplete = 'off';
+    searchInput.value = activeSearchQuery;
+
+    const platformLabel = document.createElement('label');
+    platformLabel.className = 'po--search-modal-platform-label';
+    platformLabel.textContent = 'Platform';
+    const platformSelect = document.createElement('select');
+    platformSelect.className = 'po--search-modal-platform';
+    platformSelect.setAttribute('aria-label', 'Filter chats by platform');
+    const allPlatformsOption = document.createElement('option');
+    allPlatformsOption.value = 'all';
+    allPlatformsOption.textContent = 'All platforms';
+    platformSelect.appendChild(allPlatformsOption);
+    Object.keys(globalThis.PromptOrganizerPlatforms || {})
+        .sort()
+        .forEach(platformId => {
+            const option = document.createElement('option');
+            option.value = platformId;
+            option.textContent = PLATFORM_LABELS[platformId]
+                || platformId.charAt(0).toUpperCase() + platformId.slice(1);
+            platformSelect.appendChild(option);
+        });
+    platformSelect.value = activePlatformFilter;
+    platformLabel.appendChild(platformSelect);
+
+    const filters = document.createElement('div');
+    filters.className = 'po--search-modal-filters';
+    filters.append(searchInput, platformLabel);
+
+    const resultStatus = document.createElement('div');
+    resultStatus.className = 'po--search-results-status';
+    resultStatus.setAttribute('role', 'status');
+    resultStatus.setAttribute('aria-live', 'polite');
+
+    const results = document.createElement('ul');
+    results.className = 'po--search-results';
+    results.setAttribute('aria-label', 'Search results');
+
+    const closeModal = () => {
+        overlay.remove();
+        if (triggerButton.isConnected) triggerButton.focus();
+    };
+
+    const renderResults = () => {
+        const query = activeSearchQuery.trim().toLocaleLowerCase();
+        const resultItems = [];
+
+        folders.folders.forEach(folder => {
+            const folderMatches = query
+                && String(folder.folderName).toLocaleLowerCase().includes(query);
+            const matchingPrompts = folder.prompts.filter(prompt => {
+                const platform = getPlatformForLink(prompt.link, prompt.platform);
+                const matchesPlatform = activePlatformFilter === 'all'
+                    || (platform?.id || prompt.platform) === activePlatformFilter;
+                const matchesSearch = !query
+                    || folderMatches
+                    || String(prompt.name || '').toLocaleLowerCase().includes(query);
+                return matchesPlatform && matchesSearch;
+            });
+
+            matchingPrompts.forEach(prompt => {
+                resultItems.push({ folder, prompt });
+            });
+
+            if (folderMatches && activePlatformFilter === 'all' && matchingPrompts.length === 0) {
+                resultItems.push({ folder, prompt: null });
+            }
+        });
+
+        results.replaceChildren();
+        resultItems.forEach(({ folder, prompt }) => {
+            const item = document.createElement('li');
+            if (prompt) {
+                const link = document.createElement('a');
+                link.className = 'po--search-result';
+                link.href = prompt.link;
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.addEventListener('click', closeModal);
+
+                const platform = getPlatformForLink(prompt.link, prompt.platform);
+                if (platform?.createIcon) link.appendChild(platform.createIcon());
+
+                const text = document.createElement('span');
+                text.className = 'po--search-result-text';
+                const promptTitle = document.createElement('span');
+                promptTitle.className = 'po--search-result-title';
+                promptTitle.textContent = prompt.name || 'Untitled chat';
+                const metadata = document.createElement('span');
+                metadata.className = 'po--search-result-metadata';
+                const platformName = PLATFORM_LABELS[platform?.id || prompt.platform]
+                    || platform?.id
+                    || prompt.platform
+                    || 'AI chat';
+                metadata.textContent = `${folder.folderName} · ${platformName}`;
+                text.append(promptTitle, metadata);
+                link.appendChild(text);
+                item.appendChild(link);
+            } else {
+                const folderButton = document.createElement('button');
+                folderButton.type = 'button';
+                folderButton.className = 'po--search-result po--search-folder-result';
+                const folderTitle = document.createElement('span');
+                folderTitle.className = 'po--search-result-title';
+                folderTitle.textContent = folder.folderName;
+                const metadata = document.createElement('span');
+                metadata.className = 'po--search-result-metadata';
+                metadata.textContent = 'Empty folder';
+                folderButton.append(folderTitle, metadata);
+                folderButton.addEventListener('click', () => {
+                    closeModal();
+                    const folderElement = [...document.querySelectorAll(
+                        '#po--folders .po--folder-item-container'
+                    )].find(element => element.dataset.folderName === folder.folderName);
+                    if (!folderElement) return;
+                    if (folder.hidden) {
+                        folderElement.querySelector('.po--folder-title')?.click();
+                    }
+                    folderElement.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                });
+                item.appendChild(folderButton);
+            }
+            results.appendChild(item);
+        });
+
+        if (resultItems.length) {
+            resultStatus.textContent = `${resultItems.length} ${resultItems.length === 1 ? 'result' : 'results'}`;
+        } else if (query) {
+            resultStatus.textContent = 'No matching chats or folders.';
+        } else if (activePlatformFilter !== 'all') {
+            const platformName = PLATFORM_LABELS[activePlatformFilter] || activePlatformFilter;
+            resultStatus.textContent = `No chats saved for ${platformName}.`;
+        } else {
+            resultStatus.textContent = 'No chats saved in your folders yet.';
+        }
+    };
+
+    searchInput.addEventListener('input', () => {
+        activeSearchQuery = searchInput.value;
+        renderResults();
+    });
+    platformSelect.addEventListener('change', () => {
+        activePlatformFilter = platformSelect.value;
+        renderResults();
+    });
+    closeButton.addEventListener('click', closeModal);
+    overlay.addEventListener('click', event => {
+        if (event.target === overlay) closeModal();
+    });
+    dialog.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+            event.preventDefault();
+            event.stopPropagation();
+            closeModal();
+            return;
+        }
+
+        if (event.key !== 'Tab') return;
+        const focusableElements = [...dialog.querySelectorAll(
+            'input:not(:disabled), select:not(:disabled), button:not(:disabled), a[href]'
+        )];
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        if (event.shiftKey && document.activeElement === firstElement) {
+            event.preventDefault();
+            lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+            event.preventDefault();
+            firstElement.focus();
+        }
+    });
+
+    dialog.append(header, filters, resultStatus, results);
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
+    renderResults();
+    searchInput.focus();
+}
+
 function getConversationId(link) {
     return getPlatformForLink(link)?.getChatId(link) || null;
 }
@@ -101,6 +321,22 @@ function createPlusIcon() {
     path.setAttribute('stroke-linecap', 'round');
     icon.appendChild(path);
 
+    return icon;
+}
+
+function createSearchIcon() {
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('fill', 'none');
+    icon.setAttribute('aria-hidden', 'true');
+    icon.classList.add('po--search-icon');
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', 'm20 20-4.2-4.2m1.7-5.3a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.8');
+    path.setAttribute('stroke-linecap', 'round');
+    icon.appendChild(path);
     return icon;
 }
 
@@ -436,9 +672,24 @@ function renderFolders(animateInitialVisibility = false) {
             folderContainerParent.id = 'po--folders-container'
             folderContainerParent.append(foldersWithPromptsContainer);
             toggleFolderWrapperContainer.append(folderContainerParent);
+
+            const searchButton = document.createElement('button');
+            searchButton.type = 'button';
+            searchButton.className = 'po--folder-search-button';
+            searchButton.appendChild(createSearchIcon());
+            const searchButtonLabel = document.createElement('span');
+            searchButtonLabel.textContent = 'Search chats';
+            searchButton.appendChild(searchButtonLabel);
+            searchButton.setAttribute('aria-label', 'Search chats and folders');
+            searchButton.addEventListener('click', () => {
+                showChatSearchModal(folders, searchButton);
+            });
+            toggleFolderWrapperContainer.insertBefore(searchButton, folderContainerParent);
+
             folders.folders.forEach(folder => {
                 const folderDiv = document.createElement('div');
                 folderDiv.className = 'po--folder-item-container';
+                folderDiv.dataset.folderName = folder.folderName;
                 
                 // Folder header with toggle
                 const folderItem = document.createElement('div');

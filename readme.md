@@ -23,6 +23,7 @@ The organizer enhances your AI chat experience by providing:
   - Add prompts into folders.
   - Delete prompts from folders.
   - Organize prompts efficiently.
+- **Search and filter**: Find organized chats by title or folder, and filter results by AI platform.
 - **Multi-platform support**: Organize ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, and Copilot chats in the same folders.
 
 Platform-specific URL, DOM, and styling logic lives in `platforms/`. Each platform's CSS
