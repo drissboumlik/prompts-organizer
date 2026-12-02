@@ -48,10 +48,12 @@
                 .map((linkElement) => {
                     if (linkElement.closest('#po--folder-wrapper, .po--prompt-item-wrapper')) return null;
 
-                    const item = linkElement.closest('[data-sidebar="menu-item"], li');
+                    const item = linkElement.closest('[data-sidebar="menu-item"], [role="listitem"], li');
                     if (!item || !this.getChatId(linkElement.getAttribute('href'))) return null;
 
-                    const moreButton = item.querySelector('button[aria-label="More options"]');
+                    const moreButton = item.querySelector(
+                        'button[aria-label="More options"], button[aria-label="Chat actions"]'
+                    );
                     const actionSlot = moreButton?.parentElement
                         || item.querySelector('[data-sidebar="menu-fold-row"]');
                     if (!actionSlot) return null;
