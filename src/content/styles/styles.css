@@ -195,6 +195,44 @@
     color: #c9f4e7;
 }
 
+.po--folder-panel-tools .po--folder-new-button,
+.po--folder-panel-tools .po--folder-search-button,
+.po--folder-panel-tools .po--folder-select-button {
+    width: auto;
+    min-height: 32px;
+    padding: 5px 7px;
+    border-radius: 7px;
+}
+
+.po--folder-panel-tools .po--folder-new-button {
+    gap: 5px;
+    border: 1px solid rgb(101 216 184 / 25%);
+    background: linear-gradient(135deg, #16866d, #126e5a);
+    color: #f4fffb;
+    font: inherit;
+    font-size: 0.69rem;
+    font-weight: 650;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.po--folder-panel-tools .po--folder-new-button:hover {
+    background: linear-gradient(135deg, #1b9c7e, #16866d);
+}
+
+.po--folder-panel-tools .po--folder-search-button,
+.po--folder-panel-tools .po--folder-select-button {
+    width: 32px;
+    flex: 0 0 32px;
+    padding: 0;
+}
+
+.po--folder-panel-tools .po--folder-search-button span,
+.po--folder-panel-tools .po--folder-select-button span {
+    display: none;
+}
+
+.po--folder-panel-tools .po--plus-icon,
 .po--folder-search-button .po--search-icon,
 .po--folder-select-button .po--selection-icon {
     width: 15px;
@@ -688,6 +726,14 @@
         outline: 2px solid #65d8b8;
         outline-offset: 2px;
     }
+}
+
+.po--folder-panel-tools #po--prompt-folder-btn {
+    width: auto;
+    min-height: 32px;
+    padding: 5px 7px;
+    border-radius: 7px;
+    box-shadow: none;
 }
 
 .po--folder-item-container {

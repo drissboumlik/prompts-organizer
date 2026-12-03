@@ -267,6 +267,10 @@
     function createContent(folders) {
         const newFolderButton = h('button', {
             id: 'po--prompt-folder-btn',
+            type: 'button',
+            className: 'po--folder-new-button',
+            title: 'Create folder',
+            attrs: { 'aria-label': 'Create folder' },
             on: { click: () => PO.ui.folderModal.show() },
         }, PO.icons.plus(), 'New Folder');
 
@@ -274,15 +278,6 @@
             id: 'po--folder-wrapper-container',
             className: 'po--folder-wrapper-container',
         });
-
-        if (!folders.folders.length) {
-            container.append(newFolderButton);
-            container.append(h('div', {
-                className: 'po--no-folders-message',
-                text: '📂 No folders yet. Create one to get started!',
-            }));
-            return container;
-        }
 
         const searchButton = h('button', {
             type: 'button',
@@ -315,12 +310,29 @@
             },
         }, PO.icons.select(), h('span', { text: selectionMode ? 'Done' : 'Select' }));
 
+        if (!folders.folders.length) {
+            container.append(
+                h('div', { className: 'po--folder-panel-header' },
+                    h('span', { className: 'po--folder-panel-title', text: 'Your folders' }),
+                    h('div', { className: 'po--folder-panel-tools' }, newFolderButton)
+                ),
+                h('div', {
+                    className: 'po--no-folders-message',
+                    text: 'No folders yet. Create one to get started.',
+                })
+            );
+            return container;
+        }
+
         container.append(
             h('div', { className: 'po--folder-panel-header' },
                 h('span', { className: 'po--folder-panel-title', text: 'Your folders' }),
-                h('div', { className: 'po--folder-panel-tools' }, searchButton, selectionButton)
+                h('div', { className: 'po--folder-panel-tools' },
+                    newFolderButton,
+                    searchButton,
+                    selectionButton
+                )
             ),
-            newFolderButton,
             createBulkToolbar(folders),
             h('div', { id: 'po--folders-container' },
                 h('div', { id: 'po--folders' }, ...folders.folders.map(createFolderItem))
