@@ -60,9 +60,9 @@
             const position = Number(orderInput.value);
 
             const nameError = PO.model.validateFolderName(name);
-            if (nameError) return alert(nameError);
+            if (nameError) return PO.ui.toast.show(nameError);
             if (!Number.isInteger(position) || position < FOLDER_ORDER_START || position > maxPosition) {
-                return alert(`Please choose an order between ${FOLDER_ORDER_START} and ${maxPosition}.`);
+                return PO.ui.toast.show(`Please choose an order between ${FOLDER_ORDER_START} and ${maxPosition}.`);
             }
 
             const { error } = await PO.folders.upsertFolder({
@@ -71,7 +71,7 @@
                 oldName: oldName || null,
                 order: position - FOLDER_ORDER_START,
             });
-            if (error) return alert(error);
+            if (error) return PO.ui.toast.show(error);
             close();
         };
 

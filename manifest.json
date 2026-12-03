@@ -55,6 +55,7 @@
         "src/content/core/storage.js",
         "src/content/core/folder-service.js",
         "src/content/ui/styles.js",
+        "src/content/ui/toast.js",
         "src/content/ui/folder-picker.js",
         "src/content/ui/folder-modal.js",
         "src/content/ui/search-modal.js",

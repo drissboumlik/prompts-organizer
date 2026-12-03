@@ -29,7 +29,7 @@
 
                     const chat = platform.getCurrentChat();
                     if (!chat) {
-                        alert("Can't add an empty prompt to folders!");
+                        PO.ui.toast.show("Can't add an empty prompt to folders!");
                         return;
                     }
                     PO.ui.folderPicker.promptAddToFolder({ ...chat, platform: platform.id });

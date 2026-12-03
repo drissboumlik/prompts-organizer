@@ -59,7 +59,7 @@
     async function promptAddToFolder(prompt) {
         const folders = await PO.storage.load();
         if (!folders.folders.length) {
-            alert('You need to create a folder first!');
+            PO.ui.toast.show('You need to create a folder first!');
             return;
         }
         show(folders, names => PO.folders.addPromptToFolders(names, prompt));
