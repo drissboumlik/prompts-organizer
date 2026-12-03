@@ -172,8 +172,13 @@
             icon: 'delete',
             danger: true,
             onClick: () => {
-                if (!confirm(`Are you sure you want to delete the prompt "${prompt.name}"? This action cannot be undone.`)) return;
-                PO.folders.removePrompt(folder.folderName, prompt.link);
+                PO.ui.confirmation.show({
+                    title: 'Remove prompt',
+                    message: `Are you sure you want to remove "${prompt.name}"? This action cannot be undone.`,
+                    confirmText: 'Remove',
+                    danger: true,
+                    onConfirm: () => PO.folders.removePrompt(folder.folderName, prompt.link),
+                });
             },
         });
 
@@ -207,8 +212,13 @@
             icon: 'delete',
             danger: true,
             onClick: () => {
-                if (!confirm(`Are you sure you want to delete the folder "${folder.folderName}"? This action cannot be undone.`)) return;
-                PO.folders.deleteFolder(folder.folderName);
+                PO.ui.confirmation.show({
+                    title: 'Delete folder',
+                    message: `Are you sure you want to delete "${folder.folderName}"? This action cannot be undone.`,
+                    confirmText: 'Delete',
+                    danger: true,
+                    onConfirm: () => PO.folders.deleteFolder(folder.folderName),
+                });
             },
         });
 
