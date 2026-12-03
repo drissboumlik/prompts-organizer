@@ -3,7 +3,7 @@
     PO.ui ??= {};
     const { h } = PO.dom;
     const CONTAINER_ID = 'po--toast-container';
-    const DURATION = 5000;
+    const DURATION = 10000;
 
     function getContainer() {
         let container = document.getElementById(CONTAINER_ID);
@@ -30,6 +30,11 @@
             attrs: { 'aria-hidden': 'true' },
         });
         const text = h('span', { className: 'po--toast-message', text: message });
+        const progress = h('span', {
+            className: 'po--toast-progress',
+            attrs: { 'aria-hidden': 'true' },
+        });
+        progress.style.animationDuration = `${DURATION}ms`;
         const close = h('button', {
             className: 'po--toast-close',
             text: '\u00d7',
@@ -46,7 +51,7 @@
         };
 
         close.addEventListener('click', dismiss);
-        toast.append(indicator, text, close);
+        toast.append(indicator, text, close, progress);
         container.appendChild(toast);
 
         while (container.children.length > 4) {
