@@ -29,6 +29,7 @@
     PO.icons = Object.freeze({
         plus: () => createIcon('po--plus-icon', ['M12 5v14M5 12h14'], { strokeWidth: '2' }),
         search: () => createIcon('po--search-icon', ['m20 20-4.2-4.2m1.7-5.3a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z']),
+        select: () => createIcon('po--selection-icon', ['M5 5h14v14H5z', 'm8.5 12 2.2 2.2 5.3-5.3']),
         sync: () => createIcon(
             'po--sync-icon',
             ['M20 7v5h-5M4 17v-5h5m-4.1-3a8 8 0 0 1 13.2-2L20 12M4 12l1.9 5a8 8 0 0 0 13.2-2'],

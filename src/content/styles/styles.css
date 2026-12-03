@@ -135,32 +135,129 @@
     text-align: center;
 }
 
-.po--folder-search-button {
+.po--folder-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 34px;
+}
+
+.po--folder-panel-title {
+    color: #e4e9e6;
+    font-size: 0.82rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.po--folder-panel-tools {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.po--folder-search-button,
+.po--folder-select-button {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    width: 100%;
-    min-height: 38px;
-    padding: 7px 10px;
+    gap: 5px;
+    min-width: 0;
+    min-height: 32px;
+    padding: 5px 7px;
     border: 1px solid rgb(255 255 255 / 14%);
-    border-radius: 5px;
+    border-radius: 7px;
     background: rgb(255 255 255 / 6%);
-    color: #e4e9e6;
+    color: #cbd4cf;
     font: inherit;
-    font-size: 0.8rem;
+    font-size: 0.69rem;
+    font-weight: 550;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color 140ms ease, border-color 140ms ease;
 }
 
-.po--folder-search-button:hover {
+.po--folder-search-button:hover,
+.po--folder-select-button:hover {
     border-color: rgb(101 216 184 / 45%);
     background: rgb(255 255 255 / 10%);
 }
 
-.po--folder-search-button:focus-visible {
+.po--folder-search-button:focus-visible,
+.po--folder-select-button:focus-visible {
     outline: 2px solid #65d8b8;
     outline-offset: 2px;
+}
+
+.po--folder-select-button.po--is-active {
+    border-color: rgb(101 216 184 / 45%);
+    background: rgb(22 134 109 / 20%);
+    color: #c9f4e7;
+}
+
+.po--folder-search-button .po--search-icon,
+.po--folder-select-button .po--selection-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.po--bulk-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 34px;
+}
+
+.po--bulk-toolbar[hidden] {
+    display: none;
+}
+
+.po--bulk-selected-count {
+    min-height: 16px;
+    color: #b7d9ce;
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+.po--bulk-toolbar button {
+    min-height: 32px;
+    padding: 5px 9px;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 7px;
+    background: rgb(255 255 255 / 7%);
+    color: #dce5e0;
+    font: inherit;
+    font-size: 0.72rem;
+    cursor: pointer;
+}
+
+.po--bulk-toolbar button:hover:not(:disabled) {
+    background: rgb(255 255 255 / 14%);
+}
+
+.po--bulk-toolbar button:focus-visible {
+    outline: 2px solid #65d8b8;
+    outline-offset: 1px;
+}
+
+.po--bulk-toolbar button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.po--bulk-select-checkbox {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    margin: 0;
+    accent-color: #41b99a;
+    cursor: pointer;
+}
+
+.po--bulk-selecting .po--prompt-item-link {
+    cursor: pointer;
 }
 
 .po--search-icon {
@@ -169,7 +266,8 @@
     flex-shrink: 0;
 }
 
-.po--search-modal-overlay {
+.po--search-modal-overlay,
+.po--bulk-modal-overlay {
     position: fixed;
     inset: 0;
     z-index: 10000;
@@ -182,7 +280,8 @@
     backdrop-filter: blur(5px);
 }
 
-.po--search-modal {
+.po--search-modal,
+.po--bulk-modal {
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -197,7 +296,8 @@
     box-shadow: 0 24px 80px rgb(0 0 0 / 55%);
 }
 
-.po--search-modal-header {
+.po--search-modal-header,
+.po--bulk-modal-header {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
@@ -205,21 +305,24 @@
     margin-bottom: 20px;
 }
 
-.po--search-modal-title {
+.po--search-modal-title,
+.po--bulk-modal-title {
     margin: 0;
     font-size: 1.25rem;
     font-weight: 650;
     letter-spacing: -0.02em;
 }
 
-.po--search-modal-description {
+.po--search-modal-description,
+.po--bulk-modal-description {
     margin: 6px 0 0;
     color: #a7b0ac;
     font-size: 0.85rem;
     line-height: 1.5;
 }
 
-.po--search-modal-close {
+.po--search-modal-close,
+.po--bulk-modal-close {
     min-height: 34px;
     padding: 0 10px;
     border: 1px solid rgb(255 255 255 / 14%);
@@ -231,12 +334,14 @@
     cursor: pointer;
 }
 
-.po--search-modal-close:hover {
+.po--search-modal-close:hover,
+.po--bulk-modal-close:hover {
     background: rgb(255 255 255 / 10%);
     color: #ffffff;
 }
 
-.po--search-modal-close:focus-visible {
+.po--search-modal-close:focus-visible,
+.po--bulk-modal-close:focus-visible {
     outline: 2px solid #65d8b8;
     outline-offset: 2px;
 }
@@ -361,6 +466,150 @@
     align-items: flex-start;
     justify-content: center;
     gap: 4px;
+}
+
+.po--bulk-modal-selections {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 52px;
+    max-height: 220px;
+    margin: 0 0 16px;
+    padding: 0 4px 0 0;
+    overflow-y: auto;
+    list-style: none;
+    overscroll-behavior: contain;
+}
+
+.po--bulk-modal-selection {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    padding: 8px 10px;
+    border: 1px solid rgb(255 255 255 / 7%);
+    border-radius: 7px;
+    background: rgb(255 255 255 / 4%);
+}
+
+.po--bulk-modal-selection-title {
+    overflow: hidden;
+    color: #f0f3f1;
+    font-size: 0.8rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.po--bulk-modal-selection-folder {
+    overflow: hidden;
+    color: #a7b0ac;
+    font-size: 0.7rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.po--bulk-modal-target-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #c7d0cb;
+    font-size: 0.75rem;
+}
+
+.po--bulk-modal-target {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid #3c4541;
+    border-radius: 8px;
+    outline: none;
+    background: #151918;
+    color: #f5f7f6;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.po--bulk-modal-target:focus {
+    border-color: #41b99a;
+    box-shadow: 0 0 0 3px rgb(65 185 154 / 18%);
+}
+
+.po--bulk-modal-target:disabled {
+    opacity: 0.55;
+}
+
+.po--bulk-modal-status {
+    min-height: 18px;
+    margin-top: 8px;
+    color: #a7b0ac;
+    font-size: 0.75rem;
+}
+
+.po--bulk-modal-confirmation {
+    padding: 10px;
+    border: 1px solid rgb(255 170 167 / 28%);
+    border-radius: 8px;
+    background: rgb(255 100 100 / 7%);
+}
+
+.po--bulk-modal-confirmation p {
+    margin: 0 0 10px;
+    color: #f2cfcd;
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+.po--bulk-modal-confirmation-actions,
+.po--bulk-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.po--bulk-modal-actions {
+    justify-content: flex-end;
+    margin-top: 10px;
+}
+
+.po--bulk-modal-action,
+.po--bulk-modal-confirm-remove,
+.po--bulk-modal-cancel-remove {
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 7px;
+    background: rgb(255 255 255 / 6%);
+    color: #e4e9e6;
+    font: inherit;
+    font-size: 0.76rem;
+    cursor: pointer;
+}
+
+.po--bulk-modal-action:hover,
+.po--bulk-modal-confirm-remove:hover,
+.po--bulk-modal-cancel-remove:hover {
+    background: rgb(255 255 255 / 12%);
+}
+
+.po--bulk-modal-action:focus-visible,
+.po--bulk-modal-confirm-remove:focus-visible,
+.po--bulk-modal-cancel-remove:focus-visible {
+    outline: 2px solid #65d8b8;
+    outline-offset: 2px;
+}
+
+.po--bulk-modal-action:disabled,
+.po--bulk-modal-confirm-remove:disabled,
+.po--bulk-modal-cancel-remove:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.po--bulk-modal-remove,
+.po--bulk-modal-confirm-remove {
+    border-color: rgb(255 170 167 / 24%);
+    color: #ffaaa7;
 }
 
 #po--folders-container {
@@ -1027,11 +1276,13 @@
 }
 
 @media (max-width: 560px) {
-    .po--search-modal-overlay {
+    .po--search-modal-overlay,
+    .po--bulk-modal-overlay {
         padding: 12px;
     }
 
-    .po--search-modal {
+    .po--search-modal,
+    .po--bulk-modal {
         max-height: calc(100vh - 24px);
         padding: 18px;
     }
@@ -1096,11 +1347,16 @@
 
 .po--folder-wrapper,
 .po--folder-wrapper *,
-.po--folder-list-modal,
-.po--folder-list-modal *,
-#po--prompt-modal,
-#po--prompt-modal *,
-#po--add-to-folder-btn {
+.po--folder-list-modal-overlay,
+.po--folder-list-modal-overlay *,
+#po--prompt-modal-overlay,
+#po--prompt-modal-overlay *,
+#po--add-to-folder-btn,
+.po--folder-icon,
+.po--search-modal-overlay,
+.po--search-modal-overlay *,
+.po--bulk-modal-overlay,
+.po--bulk-modal-overlay * {
     font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
 }
 

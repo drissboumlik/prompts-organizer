@@ -58,6 +58,7 @@
         "src/content/ui/folder-picker.js",
         "src/content/ui/folder-modal.js",
         "src/content/ui/search-modal.js",
+        "src/content/ui/bulk-modal.js",
         "src/content/ui/sidebar.js",
         "src/content/ui/add-button.js",
         "src/content/ui/folder-panel.js",

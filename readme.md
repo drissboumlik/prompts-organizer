@@ -23,6 +23,7 @@ The organizer enhances your AI chat experience by providing:
   - Add prompts into folders.
   - Delete prompts from folders.
   - Organize prompts efficiently.
+- **Bulk organization**: Select chats in the folder panel, then use the bulk-action dialog to add, move, or remove them together.
 - **Search and filter**: Find organized chats by title or folder, and filter results by AI platform.
 - **Backup and restore**: Validate folder data before saving or exporting; restore by replacing or merging with existing data, with duplicate warnings.
 - **Multi-platform support**: Organize ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, and Copilot chats in the same folders.

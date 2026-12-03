@@ -6,6 +6,84 @@
 
     const WRAPPER_ID = 'po--folder-wrapper';
     const countLabel = count => `${count} ${count === 1 ? 'prompt' : 'prompts'}`;
+    let selectionMode = false;
+    let selectedPrompts = new Map();
+    let bulkTargetFolderName = '';
+    let bulkFeedback = '';
+
+    const getSelectionKey = (folderName, link) => JSON.stringify([folderName, link]);
+
+    function updateBulkToolbar() {
+        const selectedCount = document.getElementById('po--bulk-selected-count');
+        const organizeButton = document.getElementById('po--bulk-open-modal');
+        if (!selectedCount || !organizeButton) return;
+
+        selectedCount.textContent = bulkFeedback || `${selectedPrompts.size} selected`;
+        document.querySelectorAll('.po--bulk-select-checkbox').forEach(checkbox => {
+            checkbox.checked = selectedPrompts.has(checkbox.dataset.selectionKey);
+        });
+        organizeButton.disabled = selectedPrompts.size === 0;
+    }
+
+    async function executeBulkAction(action, targetFolderName) {
+        try {
+            return await PO.folders.bulkOrganize({
+                action,
+                selections: [...selectedPrompts.values()],
+                targetFolderName,
+            });
+        } catch (error) {
+            console.error('Failed to organize selected chats:', error);
+            return { changed: false, count: 0, message: 'Could not organize selected chats.' };
+        }
+    }
+
+    function createBulkToolbar(folders) {
+        const toolbar = h('div', {
+            id: 'po--bulk-toolbar',
+            className: 'po--bulk-toolbar',
+            hidden: !selectionMode,
+        },
+            h('span', {
+                id: 'po--bulk-selected-count',
+                className: 'po--bulk-selected-count',
+                attrs: { 'aria-live': 'polite' },
+                text: bulkFeedback || `${selectedPrompts.size} selected`,
+            }),
+            h('button', {
+                    id: 'po--bulk-open-modal',
+                    type: 'button',
+                    disabled: true,
+                    text: 'Organize selected',
+                    on: {
+                        click: event => {
+                            const triggerButton = event.currentTarget;
+                            PO.ui.bulkModal.show({
+                                folders: folders.folders,
+                                selections: [...selectedPrompts.values()],
+                                initialTargetFolderName: bulkTargetFolderName,
+                                triggerButton,
+                                onAction: executeBulkAction,
+                                onComplete: async ({ action, targetFolderName, result }) => {
+                                    selectedPrompts.clear();
+                                    if (targetFolderName) bulkTargetFolderName = targetFolderName;
+                                    const verb = { add: 'Added', move: 'Moved', remove: 'Removed' }[action];
+                                    bulkFeedback = `${verb} ${result.count} chat(s).`;
+                                    try {
+                                        await render();
+                                    } catch (error) {
+                                        console.error('Failed to refresh folders after bulk organization:', error);
+                                    }
+                                },
+                            });
+                        },
+                    },
+                })
+        );
+
+        updateBulkToolbar();
+        return toolbar;
+    }
 
     function createActionButton({ title, label, icon, danger = false, onClick }) {
         return h('button', {
@@ -56,6 +134,27 @@
 
     function createPromptItem(folder, prompt) {
         const platform = PO.platform.getPlatformForLink(prompt.link, prompt.platform);
+        const selectionKey = getSelectionKey(folder.folderName, prompt.link);
+        const selectionCheckbox = selectionMode
+            ? h('input', {
+                type: 'checkbox',
+                className: 'po--bulk-select-checkbox',
+                checked: selectedPrompts.has(selectionKey),
+                dataset: { selectionKey },
+                attrs: { 'aria-label': `Select ${prompt.name || 'chat'} in ${folder.folderName}` },
+                on: {
+                    change: event => {
+                        if (event.target.checked) {
+                            selectedPrompts.set(selectionKey, { folderName: folder.folderName, link: prompt.link });
+                        } else {
+                            selectedPrompts.delete(selectionKey);
+                        }
+                        bulkFeedback = '';
+                        updateBulkToolbar();
+                    },
+                },
+            })
+            : null;
 
         const link = h('a', {
             className: 'po--prompt-item-link',
@@ -79,7 +178,9 @@
         });
 
         const isActive = PO.platform.areSameConversationLinks(window.location.href, prompt.link);
-        return h('div', { className: `po--prompt-item-wrapper${isActive ? ' po--active' : ''}` }, link, removeButton);
+        return h('div', {
+            className: `po--prompt-item-wrapper${isActive ? ' po--active' : ''}${selectionMode ? ' po--bulk-selecting' : ''}`,
+        }, selectionCheckbox, link, removeButton);
     }
 
     function createFolderItem(folder) {
@@ -162,9 +263,10 @@
         const container = h('div', {
             id: 'po--folder-wrapper-container',
             className: 'po--folder-wrapper-container',
-        }, newFolderButton);
+        });
 
         if (!folders.folders.length) {
+            container.append(newFolderButton);
             container.append(h('div', {
                 className: 'po--no-folders-message',
                 text: '📂 No folders yet. Create one to get started!',
@@ -175,12 +277,41 @@
         const searchButton = h('button', {
             type: 'button',
             className: 'po--folder-search-button',
+            title: 'Search chats',
             attrs: { 'aria-label': 'Search chats and folders' },
             on: { click: () => PO.ui.searchModal.show(folders, searchButton) },
-        }, PO.icons.search(), h('span', { text: 'Search chats' }));
+        }, PO.icons.search(), h('span', { text: 'Search' }));
+
+        const selectionButton = h('button', {
+            id: 'po--folder-select-button',
+            type: 'button',
+            className: `po--folder-select-button${selectionMode ? ' po--is-active' : ''}`,
+            title: selectionMode ? 'Cancel chat selection' : 'Select chats for bulk actions',
+            attrs: {
+                'aria-label': selectionMode ? 'Cancel chat selection' : 'Select chats',
+                'aria-pressed': String(selectionMode),
+            },
+            on: {
+                click: () => {
+                    selectionMode = !selectionMode;
+                    bulkFeedback = '';
+                    if (!selectionMode) selectedPrompts.clear();
+                    render().then(() => {
+                        document.getElementById('po--folder-select-button')?.focus();
+                    }).catch(error => {
+                        console.error('Failed to update chat selection mode:', error);
+                    });
+                },
+            },
+        }, PO.icons.select(), h('span', { text: selectionMode ? 'Done' : 'Select' }));
 
         container.append(
-            searchButton,
+            h('div', { className: 'po--folder-panel-header' },
+                h('span', { className: 'po--folder-panel-title', text: 'Your folders' }),
+                h('div', { className: 'po--folder-panel-tools' }, searchButton, selectionButton)
+            ),
+            newFolderButton,
+            createBulkToolbar(folders),
             h('div', { id: 'po--folders-container' },
                 h('div', { id: 'po--folders' }, ...folders.folders.map(createFolderItem))
             )
@@ -191,6 +322,15 @@
     async function render(animateInitialVisibility = false) {
         const folders = await PO.storage.load();
         const scrollTop = document.getElementById('po--folders-container')?.scrollTop ?? 0;
+        const availableSelections = new Set(folders.folders.flatMap(folder =>
+            folder.prompts.map(prompt => getSelectionKey(folder.folderName, prompt.link))
+        ));
+        selectedPrompts.forEach((_selection, key) => {
+            if (!availableSelections.has(key)) selectedPrompts.delete(key);
+        });
+        if (!folders.folders.some(folder => folder.folderName === bulkTargetFolderName)) {
+            bulkTargetFolderName = '';
+        }
 
         const wrapper = h('div', { id: WRAPPER_ID, className: 'po--folder-wrapper' });
         if (!animateInitialVisibility && !folders.hidden) wrapper.classList.add('po--visible');
@@ -198,6 +338,7 @@
 
         document.getElementById(WRAPPER_ID)?.remove();
         document.body.appendChild(wrapper);
+        updateBulkToolbar();
 
         if (animateInitialVisibility && !folders.hidden) {
             requestAnimationFrame(() => {

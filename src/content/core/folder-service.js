@@ -73,6 +73,47 @@
         return added.some(Boolean) ? folders : null;
     });
 
+    async function bulkOrganize({ action, selections, targetFolderName }) {
+        let changedCount = 0;
+        const changed = await PO.storage.update(folders => {
+            if (!['add', 'move', 'remove'].includes(action)) return null;
+
+            const target = action === 'remove'
+                ? null
+                : folders.folders.find(folder => folder.folderName === targetFolderName);
+            if (action !== 'remove' && !target) return null;
+
+            const selectedPrompts = selections.map(selection => {
+                const source = folders.folders.find(folder => folder.folderName === selection.folderName);
+                const prompt = source?.prompts.find(item => item.link === selection.link);
+                return source && prompt ? { source, prompt } : null;
+            }).filter(Boolean);
+
+            selectedPrompts.forEach(({ source, prompt }) => {
+                if (action === 'remove') {
+                    const previousLength = source.prompts.length;
+                    source.prompts = source.prompts.filter(item => item.link !== prompt.link);
+                    if (source.prompts.length < previousLength) changedCount += 1;
+                    return;
+                }
+
+                if (action === 'move') {
+                    if (source === target) return;
+                    source.prompts = source.prompts.filter(item => item.link !== prompt.link);
+                    PO.model.addPrompt(target, prompt);
+                    changedCount += 1;
+                    return;
+                }
+
+                if (PO.model.addPrompt(target, prompt)) changedCount += 1;
+            });
+
+            return changedCount ? folders : null;
+        });
+
+        return { changed, count: changedCount };
+    }
+
     PO.folders = Object.freeze({
         upsertFolder,
         deleteFolder,
@@ -80,5 +121,6 @@
         setFolderHidden,
         setPanelHidden,
         addPromptToFolders,
+        bulkOrganize,
     });
 })();
