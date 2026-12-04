@@ -1,7 +1,7 @@
 .po--deepseek-chat-item > .po--folder-icon {
     position: absolute;
     top: 50%;
-    right: 36px;
+    right: 2rem;
     z-index: 11;
     transform: translateY(-50%);
     pointer-events: none;

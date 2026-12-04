@@ -52,10 +52,13 @@
                     );
                     if (!item) return null;
 
+                    const rowActionButton = item.querySelector('[data-row-action]');
                     const actionSlot = item.querySelector('[data-row-controls]')
-                        || item.querySelector('[data-row-menu-focus-rescue]');
+                        || item.querySelector('[data-row-menu-focus-rescue]')
+                        || rowActionButton?.parentElement;
                     if (!actionSlot) return null;
 
+                    if (rowActionButton) item.classList.add('po--claude-chat-row');
                     if (
                         item.matches('[data-select-row-key^="chat:"]')
                         || linkElement.hasAttribute('data-row-link')

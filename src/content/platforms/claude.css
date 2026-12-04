@@ -1,3 +1,14 @@
+.po--claude-chat-row {
+    position: relative;
+}
+
+.po--claude-chat-row > .po--folder-icon {
+    position: absolute;
+    top: 50%;
+    right: 2rem;
+    transform: translateY(-50%);
+}
+
 .po--claude-project-chat .po--folder-icon {
     align-self: center;
     opacity: 0;
