@@ -19,6 +19,7 @@
 
         const button = h('button', {
             id: BUTTON_ID,
+            className: BUTTON_ID,
             title: 'Add to Folder',
             dataset: { conversationLink: currentChat.link },
             attrs: { 'aria-label': 'Add current chat to folder' },

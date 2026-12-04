@@ -10,6 +10,7 @@
         if (!container) {
             container = h('div', {
                 id: CONTAINER_ID,
+                className: CONTAINER_ID,
                 attrs: { 'aria-live': 'polite', 'aria-atomic': 'false' },
             });
             document.body.appendChild(container);

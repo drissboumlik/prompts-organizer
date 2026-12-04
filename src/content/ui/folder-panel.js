@@ -268,7 +268,7 @@
         const newFolderButton = h('button', {
             id: 'po--prompt-folder-btn',
             type: 'button',
-            className: 'po--folder-new-button',
+            className: 'po--folder-new-button po--prompt-folder-btn',
             title: 'Create folder',
             attrs: { 'aria-label': 'Create folder' },
             on: { click: () => PO.ui.folderModal.show() },
@@ -334,8 +334,8 @@
                 )
             ),
             createBulkToolbar(folders),
-            h('div', { id: 'po--folders-container' },
-                h('div', { id: 'po--folders' }, ...folders.folders.map(createFolderItem))
+            h('div', { id: 'po--folders-container', className: 'po--folders-container' },
+                h('div', { id: 'po--folders', className: 'po--folders' }, ...folders.folders.map(createFolderItem))
             )
         );
         return container;

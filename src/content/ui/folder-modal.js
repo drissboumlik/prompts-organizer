@@ -21,7 +21,7 @@
         );
         const defaultPosition = Number.isFinite(order) ? order + FOLDER_ORDER_START : maxPosition;
 
-        const overlay = h('div', { id: 'po--prompt-modal-overlay' });
+        const overlay = h('div', { id: 'po--prompt-modal-overlay', className: 'po--prompt-modal-overlay' });
         const close = () => overlay.remove();
 
         const nameInput = h('input', {
@@ -75,7 +75,7 @@
             close();
         };
 
-        const modal = h('form', { id: 'po--prompt-modal', on: { submit: onSubmit } },
+        const modal = h('form', { id: 'po--prompt-modal', className: 'po--prompt-modal', on: { submit: onSubmit } },
             h('h2', { className: 'po--prompt-modal-title', text: isEdit ? 'Edit folder' : 'Create a folder' }),
             h('p', {
                 className: 'po--prompt-modal-description',
