@@ -135,12 +135,6 @@
             updateActions();
         });
 
-        const addButton = h('button', {
-            type: 'button',
-            className: 'po--bulk-modal-action',
-            text: 'Add to folder',
-            on: { click: () => runAction('add') },
-        });
         const moveButton = h('button', {
             type: 'button',
             className: 'po--bulk-modal-action',
@@ -154,7 +148,6 @@
             on: { click: () => runAction('remove') },
         });
         actionButtons.push(
-            { button: addButton, action: 'add' },
             { button: moveButton, action: 'move' },
             { button: removeButton, action: 'remove' }
         );
@@ -201,7 +194,7 @@
                     h('p', {
                         id: 'po--bulk-modal-description',
                         className: 'po--bulk-modal-description',
-                        text: `${selections.length} selected. Choose a destination to add or move chats, or remove them from folders.`,
+                        text: `${selections.length} selected. Move chats to a destination folder or remove them from folders.`,
                     })
                 ),
                 closeButton
@@ -213,7 +206,7 @@
             }, target),
             status,
             confirmation,
-            h('div', { className: 'po--bulk-modal-actions' }, addButton, moveButton, removeButton)
+            h('div', { className: 'po--bulk-modal-actions' }, moveButton, removeButton)
         );
 
         overlay.addEventListener('click', event => {

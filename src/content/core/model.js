@@ -22,6 +22,20 @@
             });
     }
 
+    function keepFirstFolderMembership(folders) {
+        const seen = [];
+        return folders.map(folder => ({
+            ...folder,
+            prompts: folder.prompts.filter(prompt => {
+                if (seen.some(item => PO.platform.areSameConversationLinks(item, prompt.link))) {
+                    return false;
+                }
+                seen.push(prompt.link);
+                return true;
+            }),
+        }));
+    }
+
     /** Always returns a valid { hidden, folders } object; never mutates the input. */
     function normalizeFolders(wrapper) {
         const source = Array.isArray(wrapper?.folders) ? wrapper : { hidden: true, folders: [] };
@@ -35,7 +49,11 @@
             }))
             .sort((a, b) => a.order - b.order);
 
-        return { ...source, hidden: Boolean(source.hidden), folders: reindex(folders) };
+        return {
+            ...source,
+            hidden: Boolean(source.hidden),
+            folders: reindex(keepFirstFolderMembership(folders)),
+        };
     }
 
     function moveFolder(wrapper, folderName, newIndex) {
@@ -55,15 +73,32 @@
         return { ...wrapper, folders: reindex(list) };
     }
 
-    /** Mutates the given folder in place. Returns true if the prompt was added. */
-    function addPrompt(folder, prompt) {
-        if (!folder) return false;
-        const exists = folder.prompts.some(p => PO.platform.areSameConversationLinks(p.link, prompt.link));
-        if (exists) return false;
-        folder.prompts.push({
-            name: prompt.name,
-            link: prompt.link,
-            platform: prompt.platform || PO.platform.getPlatformForLink(prompt.link)?.id,
+    function placePromptInFolder(folders, targetFolderName, prompt) {
+        const target = folders.folders.find(folder => folder.folderName === targetFolderName);
+        if (!target) return false;
+
+        const existing = folders.folders
+            .flatMap(folder => folder.prompts)
+            .find(item => PO.platform.areSameConversationLinks(item.link, prompt.link));
+        const alreadyInTarget = target.prompts.some(item =>
+            PO.platform.areSameConversationLinks(item.link, prompt.link)
+        );
+        if (alreadyInTarget && folders.folders.every(folder =>
+            folder === target || !folder.prompts.some(item =>
+                PO.platform.areSameConversationLinks(item.link, prompt.link)
+            )
+        )) return false;
+
+        const savedPrompt = existing || prompt;
+        folders.folders.forEach(folder => {
+            folder.prompts = folder.prompts.filter(item =>
+                !PO.platform.areSameConversationLinks(item.link, prompt.link)
+            );
+        });
+        target.prompts.push({
+            name: savedPrompt.name,
+            link: savedPrompt.link,
+            platform: savedPrompt.platform || PO.platform.getPlatformForLink(savedPrompt.link)?.id,
         });
         return true;
     }
@@ -83,7 +118,7 @@
         normalizeFolders,
         moveFolder,
         insertFolder,
-        addPrompt,
+        placePromptInFolder,
         validateFolderName,
     });
 })();

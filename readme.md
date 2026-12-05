@@ -9,7 +9,7 @@ A Chrome extension designed to organize chats into folders on ChatGPT, Claude, D
 The organizer enhances your AI chat experience by providing:
 
 - **Folder Management**: Create, rename, update (including folder color), and delete folders to categorize your prompts.
-- **Prompt Organization**: Add, remove, and organize prompts within folders.
+- **Prompt Organization**: Add, move, remove, and organize prompts within folders. Each chat belongs to one folder at a time; existing duplicates are kept in the earliest ordered folder.
 
 
 
@@ -20,10 +20,10 @@ The organizer enhances your AI chat experience by providing:
   - Rename and update folder details including color.
   - Delete folders you no longer need.
 - **Prompt Management**:
-  - Add prompts into folders.
+  - Add a chat to one folder; choosing another folder moves it.
   - Delete prompts from folders.
   - Organize prompts efficiently.
-- **Bulk organization**: Select chats in the folder panel, then use the bulk-action dialog to add, move, or remove them together.
+- **Bulk organization**: Select chats in the folder panel, then use the bulk-action dialog to move or remove them together.
 - **Search and filter**: Find organized chats by title or folder, and filter results by AI platform.
 - **Backup and restore**: Validate folder data before saving or exporting; restore by replacing or merging with existing data, with duplicate warnings.
 - **Multi-platform support**: Organize ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, and Copilot chats in the same folders.

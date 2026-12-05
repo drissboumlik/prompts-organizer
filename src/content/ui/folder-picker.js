@@ -4,9 +4,15 @@
     const { DEFAULT_FOLDER_COLOR } = globalThis.PromptOrganizerConstants;
     const { h } = PO.dom;
 
-    function createOption(folder, index) {
+    function createOption(folder, index, selectedFolderName) {
         const id = `po--folder-option-${index}`;
-        const checkbox = h('input', { type: 'checkbox', id, dataset: { folderName: folder.folderName } });
+        const radio = h('input', {
+            type: 'radio',
+            id,
+            name: 'po--folder-selection',
+            checked: folder.folderName === selectedFolderName,
+            dataset: { folderName: folder.folderName },
+        });
         const label = h('label', {
             className: 'po--folder-list-modal-btn',
             htmlFor: id,
@@ -14,12 +20,16 @@
                 mouseover: () => { label.style.backgroundColor = folder.color || DEFAULT_FOLDER_COLOR; },
                 mouseout: () => { label.style.backgroundColor = ''; },
             },
-        }, h('span', { text: folder.folderName }), checkbox);
+        }, h('span', { text: folder.folderName }), radio);
         return label;
     }
 
-    /** onSubmit receives an array of selected folder names. */
-    function show(folders, onSubmit) {
+    /** onSubmit receives the selected folder name. */
+    function show(folders, onSubmit, {
+        description = 'Choose one folder for this chat. If it is already saved, it will be moved.',
+        selectedFolderName = '',
+        submitText = 'Add to Folder',
+    } = {}) {
         const overlay = h('div', { className: 'po--folder-list-modal-overlay' });
         const close = () => overlay.remove();
 
@@ -28,10 +38,12 @@
             on: {
                 submit: event => {
                     event.preventDefault();
-                    const names = [...modal.querySelectorAll('input[type="checkbox"]:checked')]
-                        .map(checkbox => checkbox.dataset.folderName);
-                    if (!names.length) return;
-                    onSubmit(names);
+                    const selected = modal.querySelector('input[type="radio"]:checked');
+                    if (!selected) return;
+                    Promise.resolve(onSubmit(selected.dataset.folderName)).catch(error => {
+                        console.error('Failed to place chat in folder:', error);
+                        PO.ui.toast.show('Could not update the chat folder.');
+                    });
                     close();
                 },
             },
@@ -39,12 +51,13 @@
             h('h2', { className: 'po--folder-list-modal-header', text: 'Choose Folder' }),
             h('p', {
                 className: 'po--folder-list-modal-description',
-                text: 'Select one or more folders to add this prompt.',
+                text: description,
             }),
-            ...folders.folders.map(createOption),
+            ...folders.folders.map((folder, index) =>
+                createOption(folder, index, selectedFolderName)),
             h('div', { className: 'po--folder-list-modal-buttons' },
                 h('button', { type: 'button', text: 'Close', on: { click: close } }),
-                h('button', { type: 'submit', text: 'Submit' })
+                h('button', { type: 'submit', text: submitText })
             )
         );
 
@@ -62,7 +75,18 @@
             PO.ui.toast.show('You need to create a folder first!');
             return;
         }
-        show(folders, names => PO.folders.addPromptToFolders(names, prompt));
+        const existingFolder = folders.folders.find(folder =>
+            folder.prompts.some(item =>
+                PO.platform.areSameConversationLinks(item.link, prompt.link)
+            )
+        );
+        show(folders, folderName => PO.folders.addPromptToFolder(folderName, prompt), {
+            description: existingFolder
+                ? `This chat is in "${existingFolder.folderName}". Choose its new folder to move it.`
+                : undefined,
+            selectedFolderName: existingFolder?.folderName || '',
+            submitText: existingFolder ? 'Move Chat' : 'Add to Folder',
+        });
     }
 
     PO.ui.folderPicker = Object.freeze({ show, promptAddToFolder });

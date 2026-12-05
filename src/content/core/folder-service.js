@@ -66,17 +66,14 @@
 
     const setPanelHidden = hidden => PO.storage.update(folders => ({ ...folders, hidden: Boolean(hidden) }));
 
-    const addPromptToFolders = (folderNames, prompt) => PO.storage.update(folders => {
-        const added = folderNames.map(name =>
-            PO.model.addPrompt(folders.folders.find(f => f.folderName === name), prompt)
-        );
-        return added.some(Boolean) ? folders : null;
-    });
+    const addPromptToFolder = (folderName, prompt) => PO.storage.update(folders =>
+        PO.model.placePromptInFolder(folders, folderName, prompt) ? folders : null
+    );
 
     async function bulkOrganize({ action, selections, targetFolderName }) {
         let changedCount = 0;
         const changed = await PO.storage.update(folders => {
-            if (!['add', 'move', 'remove'].includes(action)) return null;
+            if (!['move', 'remove'].includes(action)) return null;
 
             const target = action === 'remove'
                 ? null
@@ -97,15 +94,10 @@
                     return;
                 }
 
-                if (action === 'move') {
-                    if (source === target) return;
-                    source.prompts = source.prompts.filter(item => item.link !== prompt.link);
-                    PO.model.addPrompt(target, prompt);
+                if (source === target) return;
+                if (PO.model.placePromptInFolder(folders, target.folderName, prompt)) {
                     changedCount += 1;
-                    return;
                 }
-
-                if (PO.model.addPrompt(target, prompt)) changedCount += 1;
             });
 
             return changedCount ? folders : null;
@@ -120,7 +112,7 @@
         removePrompt,
         setFolderHidden,
         setPanelHidden,
-        addPromptToFolders,
+        addPromptToFolder,
         bulkOrganize,
     });
 })();

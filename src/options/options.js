@@ -57,6 +57,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const errors = [];
     const duplicateFolderNames = new Set();
     let duplicatePrompts = 0;
+    const savedChatKeys = new Set();
 
     if (!isRecord(value)) {
       return { errors: ['The JSON root must be an object.'], warnings: [], data: null };
@@ -101,7 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
         return null;
       }
 
-      const promptKeys = new Set();
       const prompts = folder.prompts.map((prompt, promptIndex) => {
         const promptLabel = `${label}, chat ${promptIndex + 1}`;
         if (!isRecord(prompt)) {
@@ -111,6 +111,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (typeof prompt.name !== 'string') {
           errors.push(`${promptLabel} needs a string "name".`);
         }
+        let duplicateChat = false;
         if (typeof prompt.link !== 'string' || !prompt.link.trim()) {
           errors.push(`${promptLabel} needs a non-empty "link".`);
         } else {
@@ -123,14 +124,18 @@ document.addEventListener('DOMContentLoaded', () => {
             errors.push(`${promptLabel} link must be a valid absolute URL.`);
           }
           const key = getConversationKey(prompt.link);
-          if (promptKeys.has(key)) duplicatePrompts += 1;
-          promptKeys.add(key);
+          duplicateChat = savedChatKeys.has(key);
+          if (duplicateChat) {
+            duplicatePrompts += 1;
+          } else {
+            savedChatKeys.add(key);
+          }
         }
         if (prompt.platform !== undefined
           && (typeof prompt.platform !== 'string' || !prompt.platform.trim())) {
           errors.push(`${promptLabel} "platform" must be a non-empty string when provided.`);
         }
-        return prompt;
+        return duplicateChat ? null : prompt;
       });
 
       return {
@@ -147,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
       warnings.push(`${duplicateFolderNames.size} duplicate folder name(s); merge will combine matching folders.`);
     }
     if (duplicatePrompts) {
-      warnings.push(`${duplicatePrompts} duplicate chat entry/entries within folders; merge will skip them.`);
+      warnings.push(`${duplicatePrompts} duplicate chat entry/entries were skipped; each chat can be in only one folder.`);
     }
 
     return {
@@ -156,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
       data: errors.length ? null : {
         ...value,
         hidden: Boolean(value.hidden),
-        folders: folders.map(folder => ({
+        folders: folders.filter(Boolean).map(folder => ({
           ...folder,
           prompts: folder.prompts.filter(Boolean),
         })),
@@ -200,6 +205,9 @@ document.addEventListener('DOMContentLoaded', () => {
       })),
     };
     let duplicatesSkipped = 0;
+    const promptKeys = new Set(merged.folders.flatMap(folder =>
+      folder.prompts.map(prompt => getConversationKey(prompt.link))
+    ));
 
     incoming.folders.forEach(importedFolder => {
       let target = merged.folders.find(folder => folder.folderName === importedFolder.folderName);
@@ -208,7 +216,6 @@ document.addEventListener('DOMContentLoaded', () => {
         merged.folders.push(target);
       }
 
-      const promptKeys = new Set(target.prompts.map(prompt => getConversationKey(prompt.link)));
       importedFolder.prompts.forEach(prompt => {
         const key = getConversationKey(prompt.link);
         if (promptKeys.has(key)) {

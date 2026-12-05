@@ -67,7 +67,7 @@
                                 onComplete: async ({ action, targetFolderName, result }) => {
                                     selectedPrompts.clear();
                                     if (targetFolderName) bulkTargetFolderName = targetFolderName;
-                                    const verb = { add: 'Added', move: 'Moved', remove: 'Removed' }[action];
+                                    const verb = { move: 'Moved', remove: 'Removed' }[action];
                                     bulkFeedback = `${verb} ${result.count} chat(s).`;
                                     try {
                                         await render();

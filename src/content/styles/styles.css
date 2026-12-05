@@ -1074,7 +1074,7 @@
         white-space: nowrap;
     }
 
-    input[type="checkbox"] {
+    input[type="radio"] {
         flex: 0 0 auto;
         width: 16px;
         height: 16px;
