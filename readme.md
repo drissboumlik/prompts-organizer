@@ -85,6 +85,17 @@ another service, create an adapter and stylesheet there, then register both in t
 
 <img src="assets/images/chat-bg-same-as-folder.png" width="600" />
 
+### Searching prompts
+
+<img src="assets/images/click-search-btn.png" width="600" />
+<img src="assets/images/search-modal.png" width="600" />
+
+### Moving/Removing chats to/from folders
+
+<img src="assets/images/click-select-btn.png" width="600" />
+<img src="assets/images/select-chats.png" width="600" />
+<img src="assets/images/organize-selected-chats.png" width="600" />
+
 
 ## 🤝 Contributing
 Feel free to open issues or submit pull requests. Contributions are welcome!
