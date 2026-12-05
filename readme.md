@@ -60,7 +60,7 @@ another service, create an adapter and stylesheet there, then register both in t
 
 ---
 
-### Add prompts to folders from chatgpt/claude sidebar
+### Add prompts to folders from the chats sidebar
 
 <img src="assets/images/show-btn-on-chats-sidebar.png" width="600" />
 <img src="assets/images/folder-selected.png" width="600" />
