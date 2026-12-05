@@ -1081,6 +1081,7 @@
         margin: 0 0 0 12px;
         accent-color: #41b99a;
         cursor: pointer;
+        appearance: radio;
     }
 }
 
