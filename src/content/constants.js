@@ -4,7 +4,7 @@ globalThis.PromptOrganizerConstants = Object.freeze({
     DEFAULT_FOLDER_COLOR: '#262626',
     FOLDER_ORDER_START: 1,
     FOLDER_BACKGROUND_OPACITY: 0.5,
-    PROMPT_BACKGROUND_OPACITY: 0.3,
+    PROMPT_BACKGROUND_OPACITY: 0.15,
     PLATFORM_LABELS: {
         chatgpt: 'ChatGPT',
         claude: 'Claude',
