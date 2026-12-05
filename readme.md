@@ -74,7 +74,7 @@ another service, create an adapter and stylesheet there, then register both in t
 
 ---
 
-### Add prompts from ChatGPT, Claude, DeepSeek, and Gemini
+### Add prompts from ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, and Copilot
 
 <img src="assets/images/add-gpt-prompt.png" width="600" />
 <img src="assets/images/add-claude-prompt.png" width="600" />
