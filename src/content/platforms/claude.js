@@ -48,19 +48,23 @@
                 .map((linkElement) => {
                     if (linkElement.closest('#po--folder-wrapper, .po--prompt-item-wrapper')) return null;
                     const item = linkElement.closest(
-                        '[data-row-key^="chat:"], [data-select-row-key^="chat:"], tr[data-clickable]'
+                        '[data-row-key^="chat:"], [data-select-row-key^="chat:"], [data-pin-under], tr[data-clickable]'
                     );
                     if (!item) return null;
 
                     const rowActionButton = item.querySelector('[data-row-action]');
                     const actionSlot = item.querySelector('[data-row-controls]')
                         || item.querySelector('[data-row-menu-focus-rescue]')
+                        || item.querySelector('[data-row-button]')
+                        || item.querySelector('.kp-end')
                         || rowActionButton?.parentElement;
                     if (!actionSlot) return null;
 
                     if (rowActionButton) item.classList.add('po--claude-chat-row');
                     if (
                         item.matches('[data-select-row-key^="chat:"]')
+                        || item.hasAttribute('data-pin-under')
+                        || item.matches('tr[data-history-row]')
                         || linkElement.hasAttribute('data-row-link')
                     ) {
                         item.classList.add('po--claude-project-chat');
@@ -70,6 +74,7 @@
                         item,
                         link: this.normalizeLink(linkElement.getAttribute('href')),
                         name: linkElement.getAttribute('aria-label')
+                            || item.querySelector('[data-row-name]')?.textContent.trim()
                             || item.querySelector('[data-row-label]')?.textContent.trim()
                             || linkElement.textContent.trim(),
                         actionSlot,
