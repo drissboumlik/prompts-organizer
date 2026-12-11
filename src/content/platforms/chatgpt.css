@@ -1,12 +1,14 @@
 .po--chatgpt-action-slot:has(> .po--folder-icon) {
     width: 76px !important;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 4px;
 }
 
 .po--chatgpt-project-action-slot:has(> .po--folder-icon) {
     width: auto !important;
-    /* flex-direction: row-reverse;
-    justify-content: flex-start; */
-    gap: 4px;
 }
 
 @media (hover: none) {
