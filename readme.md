@@ -17,6 +17,7 @@ The organizer enhances your AI chat experience by providing:
 
 - **Folder Operations**:
   - Create new folders with custom names and colors.
+  - Create a folder directly from the folder picker when adding a prompt.
   - Rename and update folder details including color.
   - Delete folders you no longer need.
 - **Prompt Management**:

@@ -12,7 +12,13 @@
     const field = (className, ...children) => h('div', { className }, ...children);
 
     /** Create (oldName empty) or edit a folder. `order` is the folder's current 0-based index. */
-    async function show({ folderName = '', color = DEFAULT_FOLDER_COLOR, oldName = '', order = null } = {}) {
+    async function show({
+        folderName = '',
+        color = DEFAULT_FOLDER_COLOR,
+        oldName = '',
+        order = null,
+        onCreated = null,
+    } = {}) {
         const folders = await PO.storage.load();
         const isEdit = Boolean(oldName);
         const maxPosition = Math.max(
@@ -72,11 +78,21 @@
                 order: position - FOLDER_ORDER_START,
             });
             if (error) return PO.ui.toast.show(error);
+            if (!isEdit) await onCreated?.(name);
             close();
         };
 
         const modal = h('form', { id: 'po--prompt-modal', className: 'po--prompt-modal', on: { submit: onSubmit } },
-            h('h2', { className: 'po--prompt-modal-title', text: isEdit ? 'Edit folder' : 'Create a folder' }),
+            h('div', { className: 'po--prompt-modal-header' },
+                h('h2', { className: 'po--prompt-modal-title', text: isEdit ? 'Edit folder' : 'Create a folder' }),
+                h('button', {
+                    type: 'button',
+                    className: 'po--prompt-modal-close',
+                    text: '×',
+                    attrs: { 'aria-label': 'Close folder form' },
+                    on: { click: close },
+                })
+            ),
             h('p', {
                 className: 'po--prompt-modal-description',
                 text: 'Choose a name, color, and position for your folder.',
@@ -98,12 +114,6 @@
                 colorInput
             ),
             h('div', { className: 'po--prompt-modal-buttons' },
-                h('button', {
-                    type: 'button',
-                    className: 'po--folder-form-close-btn',
-                    text: 'Close',
-                    on: { click: close },
-                }),
                 h('button', {
                     type: 'submit',
                     className: 'po--folder-form-submit-btn',

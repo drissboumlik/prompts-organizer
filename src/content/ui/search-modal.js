@@ -113,7 +113,7 @@
         const closeButton = h('button', {
             type: 'button',
             className: 'po--search-modal-close',
-            text: 'Close',
+            text: '×',
             attrs: { 'aria-label': 'Close search' },
             on: { click: closeModal },
         });

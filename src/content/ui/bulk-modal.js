@@ -32,7 +32,7 @@
         const closeButton = h('button', {
             type: 'button',
             className: 'po--bulk-modal-close',
-            text: 'Close',
+            text: '×',
             attrs: { 'aria-label': 'Close bulk organization' },
             on: { click: () => closeModal() },
         });

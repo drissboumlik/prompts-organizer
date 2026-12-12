@@ -32,6 +32,10 @@
     } = {}) {
         const overlay = h('div', { className: 'po--folder-list-modal-overlay' });
         const close = () => overlay.remove();
+        const folderOptions = h('div', { className: 'po--folder-list-modal-options' },
+            ...folders.folders.map((folder, index) =>
+                createOption(folder, index, selectedFolderName))
+        );
 
         const modal = h('form', {
             className: 'po--folder-list-modal',
@@ -48,15 +52,44 @@
                 },
             },
         },
-            h('h2', { className: 'po--folder-list-modal-header', text: 'Choose Folder' }),
+            h('div', { className: 'po--folder-list-modal-title-row' },
+                h('h2', { className: 'po--folder-list-modal-header', text: 'Choose Folder' }),
+                h('button', {
+                    type: 'button',
+                    className: 'po--folder-list-modal-close',
+                    text: '×',
+                    attrs: { 'aria-label': 'Close folder picker' },
+                    on: { click: close },
+                })
+            ),
             h('p', {
                 className: 'po--folder-list-modal-description',
                 text: description,
             }),
-            ...folders.folders.map((folder, index) =>
-                createOption(folder, index, selectedFolderName)),
+            folderOptions,
             h('div', { className: 'po--folder-list-modal-buttons' },
-                h('button', { type: 'button', text: 'Close', on: { click: close } }),
+                h('button', {
+                    type: 'button',
+                    className: 'po--folder-list-modal-create-btn',
+                    text: 'Create folder',
+                    on: {
+                        click: () => PO.ui.folderModal.show({
+                            onCreated: async folderName => {
+                                try {
+                                    const updatedFolders = await PO.storage.load();
+                                    folders = updatedFolders;
+                                    folderOptions.replaceChildren(
+                                        ...folders.folders.map((folder, index) =>
+                                            createOption(folder, index, folderName))
+                                    );
+                                } catch (error) {
+                                    console.error('Failed to refresh folders after creation:', error);
+                                    PO.ui.toast.show('Folder created, but the folder list could not be refreshed.');
+                                }
+                            },
+                        }),
+                    },
+                }),
                 h('button', { type: 'submit', text: submitText })
             )
         );
@@ -71,10 +104,6 @@
     /** Shared flow used by the sidebar "+" buttons and the main "Add to folder" button. */
     async function promptAddToFolder(prompt) {
         const folders = await PO.storage.load();
-        if (!folders.folders.length) {
-            PO.ui.toast.show('You need to create a folder first!');
-            return;
-        }
         const existingFolder = folders.folders.find(folder =>
             folder.prompts.some(item =>
                 PO.platform.areSameConversationLinks(item.link, prompt.link)
@@ -83,7 +112,9 @@
         show(folders, folderName => PO.folders.addPromptToFolder(folderName, prompt), {
             description: existingFolder
                 ? `This chat is in "${existingFolder.folderName}". Choose its new folder to move it.`
-                : undefined,
+                : folders.folders.length
+                    ? undefined
+                    : 'Create a folder to add this chat.',
             selectedFolderName: existingFolder?.folderName || '',
             submitText: existingFolder ? 'Move Chat' : 'Add to Folder',
         });
