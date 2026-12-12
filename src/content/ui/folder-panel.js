@@ -10,8 +10,61 @@
     let selectedPrompts = new Map();
     let bulkTargetFolderName = '';
     let bulkFeedback = '';
+    const PROMPT_DRAG_TYPE = 'application/x-prompts-organizer-prompt';
+    const FOLDER_DRAG_TYPE = 'application/x-prompts-organizer-folder';
 
     const getSelectionKey = (folderName, link) => JSON.stringify([folderName, link]);
+
+    function clearDragStyles() {
+        document.querySelectorAll('.po--dragging, .po--drag-over').forEach(element => {
+            element.classList.remove('po--dragging', 'po--drag-over');
+        });
+    }
+
+    function supportsDrop(event) {
+        const types = [...(event.dataTransfer?.types || [])];
+        return types.includes(PROMPT_DRAG_TYPE) || types.includes(FOLDER_DRAG_TYPE);
+    }
+
+    async function applyDrop(event, targetFolderName, targetElement) {
+        const transfer = event.dataTransfer;
+        if (!transfer) return;
+
+        try {
+            if (transfer.types.includes(PROMPT_DRAG_TYPE)) {
+                const { sourceFolderName, link } = JSON.parse(transfer.getData(PROMPT_DRAG_TYPE));
+                if (typeof sourceFolderName !== 'string' || typeof link !== 'string') {
+                    throw new Error('Invalid dragged chat data.');
+                }
+                await PO.folders.movePromptToFolder(sourceFolderName, targetFolderName, link);
+                return;
+            }
+
+            if (transfer.types.includes(FOLDER_DRAG_TYPE)) {
+                const draggedFolderName = transfer.getData(FOLDER_DRAG_TYPE);
+                if (!draggedFolderName || draggedFolderName === targetFolderName) return;
+
+                const folders = await PO.storage.load();
+                const sourceIndex = folders.folders.findIndex(folder =>
+                    folder.folderName === draggedFolderName
+                );
+                const targetIndex = folders.folders.findIndex(folder =>
+                    folder.folderName === targetFolderName
+                );
+                if (sourceIndex === -1 || targetIndex === -1) return;
+
+                const insertAfter = event.clientY
+                    >= targetElement.getBoundingClientRect().top
+                        + targetElement.getBoundingClientRect().height / 2;
+                let newIndex = targetIndex + Number(insertAfter);
+                if (sourceIndex < newIndex) newIndex -= 1;
+                await PO.folders.reorderFolder(draggedFolderName, newIndex);
+            }
+        } catch (error) {
+            console.error('Failed to apply drag-and-drop folder action:', error);
+            PO.ui.toast.show('Could not move the chat or folder.');
+        }
+    }
 
     function updateBulkToolbar() {
         const selectedCount = document.getElementById('po--bulk-selected-count');
@@ -185,6 +238,22 @@
         const isActive = PO.platform.areSameConversationLinks(window.location.href, prompt.link);
         return h('div', {
             className: `po--prompt-item-wrapper${isActive ? ' po--active' : ''}${selectionMode ? ' po--bulk-selecting' : ''}`,
+            draggable: !selectionMode,
+            on: {
+                dragstart: event => {
+                    if (selectionMode || event.target.closest('button, input')) {
+                        event.preventDefault();
+                        return;
+                    }
+                    event.dataTransfer.setData(PROMPT_DRAG_TYPE, JSON.stringify({
+                        sourceFolderName: folder.folderName,
+                        link: prompt.link,
+                    }));
+                    event.dataTransfer.effectAllowed = 'move';
+                    event.currentTarget.classList.add('po--dragging');
+                },
+                dragend: clearDragStyles,
+            },
         }, selectionCheckbox, link, removeButton);
     }
 
@@ -228,8 +297,15 @@
 
         const title = h('span', {
             className: 'po--pointer po--folder-title',
+            draggable: true,
             attrs: { 'data-folderName': folder.folderName },
             on: {
+                dragstart: event => {
+                    event.dataTransfer.setData(FOLDER_DRAG_TYPE, folder.folderName);
+                    event.dataTransfer.effectAllowed = 'move';
+                    event.currentTarget.classList.add('po--dragging');
+                },
+                dragend: clearDragStyles,
                 click: () => {
                     folder.hidden = !folder.hidden;
                     promptList.classList.toggle('po--hidden', folder.hidden);
@@ -261,6 +337,26 @@
         return h('div', {
             className: 'po--folder-item-container',
             dataset: { folderName: folder.folderName },
+            on: {
+                dragover: event => {
+                    if (!supportsDrop(event)) return;
+                    event.preventDefault();
+                    event.dataTransfer.dropEffect = 'move';
+                    event.currentTarget.classList.add('po--drag-over');
+                },
+                dragleave: event => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                        event.currentTarget.classList.remove('po--drag-over');
+                    }
+                },
+                drop: event => {
+                    if (!supportsDrop(event)) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    event.currentTarget.classList.remove('po--drag-over');
+                    applyDrop(event, folder.folderName, event.currentTarget);
+                },
+            },
         }, header, promptList);
     }
 

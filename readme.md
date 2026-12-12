@@ -22,6 +22,7 @@ The organizer enhances your AI chat experience by providing:
   - Delete folders you no longer need.
 - **Prompt Management**:
   - Add a chat to one folder; choosing another folder moves it.
+  - Drag chats between folders and drag folder headers to change their order.
   - Delete prompts from folders.
   - Organize prompts efficiently.
 - **Bulk organization**: Select chats in the folder panel, then use the bulk-action dialog to move or remove them together.
