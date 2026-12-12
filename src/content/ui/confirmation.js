@@ -7,7 +7,6 @@
         title = 'Confirm action',
         message,
         confirmText = 'Confirm',
-        cancelText = 'Cancel',
         danger = false,
         onConfirm,
         onCancel,
@@ -23,10 +22,11 @@
             if (event.key === 'Escape') close();
         };
 
-        const cancelButton = h('button', {
+        const closeButton = h('button', {
             type: 'button',
-            className: 'po--confirmation-cancel',
-            text: cancelText,
+            className: 'po--confirmation-close',
+            text: '×',
+            attrs: { 'aria-label': 'Close confirmation' },
             on: { click: () => close() },
         });
         const confirmButton = h('button', {
@@ -35,13 +35,17 @@
             text: confirmText,
             on: { click: () => close(true) },
         });
+        const header = h('div', { className: 'po--confirmation-header' },
+            h('h2', { id: 'po--confirmation-title', className: 'po--confirmation-title', text: title }),
+            closeButton
+        );
         const modal = h('div', {
             className: 'po--confirmation-modal',
             attrs: { role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'po--confirmation-title', 'aria-describedby': 'po--confirmation-message' },
         },
-            h('h2', { id: 'po--confirmation-title', className: 'po--confirmation-title', text: title }),
+            header,
             h('p', { id: 'po--confirmation-message', className: 'po--confirmation-message', text: message }),
-            h('div', { className: 'po--confirmation-actions' }, cancelButton, confirmButton)
+            h('div', { className: 'po--confirmation-actions' }, confirmButton)
         );
 
         overlay.addEventListener('click', event => {
@@ -50,7 +54,7 @@
         document.addEventListener('keydown', handleKeyDown);
         overlay.appendChild(modal);
         document.body.appendChild(overlay);
-        cancelButton.focus();
+        closeButton.focus();
     }
 
     PO.ui.confirmation = Object.freeze({ show });

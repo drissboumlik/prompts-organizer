@@ -1601,10 +1601,45 @@
     color: #f1f5f3;
 }
 
+.po--confirmation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
 .po--confirmation-title {
-    margin: 0 0 8px;
+    margin: 0;
     font-size: 18px;
     line-height: 1.3;
+}
+
+.po--confirmation-close {
+    display: grid;
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    padding: 0;
+    border: 1px solid rgb(255 255 255 / 14%);
+    border-radius: 7px;
+    background: rgb(255 255 255 / 5%);
+    color: #d3dad6;
+    font: inherit;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.po--confirmation-close:hover {
+    background: rgb(255 255 255 / 10%);
+    color: #ffffff;
+}
+
+.po--confirmation-close:focus-visible {
+    outline: 2px solid #65d8b8;
+    outline-offset: 2px;
 }
 
 .po--confirmation-message {
