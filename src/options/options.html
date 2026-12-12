@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#171c1a" />
   <title>Folder data - Prompts Organizer</title>
   <link rel="stylesheet" href="options.css">
+  <script src="../content/constants.js"></script>
   <script src="options.js" defer></script>
 </head>
 <body>
@@ -78,6 +79,22 @@
           <input type="file" id="po--restore-backup" accept=".json,application/json" />
         </label>
       </div>
+    </section>
+
+    <section class="po--editor-card po--shortcut-card" aria-labelledby="po--shortcut-title">
+      <div class="po--editor-heading">
+        <div>
+          <h2 id="po--shortcut-title">Keyboard shortcut</h2>
+          <p>Show or hide the folders panel on any supported AI site.</p>
+        </div>
+      </div>
+      <div class="po--shortcut-row">
+        <input id="po--shortcut-input" class="po--shortcut-input" type="text" readonly
+          autocomplete="off" spellcheck="false"
+          aria-label="Panel toggle keyboard shortcut" aria-describedby="po--shortcut-help" />
+        <button id="po--shortcut-reset" class="po--button po--secondary-button" type="button">Reset</button>
+      </div>
+      <p id="po--shortcut-help" class="po--editor-help">Click the field and press the keys you want. At least one modifier (Ctrl, Alt, Shift, or Meta) is required.</p>
     </section>
 
     <p class="po--page-footnote">Backups are downloaded as timestamped JSON files. Restoring a file loads it into the editor; save to apply it.</p>

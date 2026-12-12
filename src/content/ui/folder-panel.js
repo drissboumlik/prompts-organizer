@@ -1,7 +1,8 @@
 (() => {
     const PO = (globalThis.PromptOrganizer ??= {});
     PO.ui ??= {};
-    const { FOLDER_ORDER_START, FOLDER_BACKGROUND_OPACITY, DEFAULT_FOLDER_COLOR } = globalThis.PromptOrganizerConstants;
+    const { FOLDER_ORDER_START, FOLDER_BACKGROUND_OPACITY, DEFAULT_FOLDER_COLOR,
+        PANEL_SHORTCUT_KEY, DEFAULT_PANEL_SHORTCUT } = globalThis.PromptOrganizerConstants;
     const { h } = PO.dom;
 
     const WRAPPER_ID = 'po--folder-wrapper';
@@ -467,6 +468,52 @@
         const list = document.getElementById('po--folders-container');
         if (list) list.scrollTop = scrollTop;
     }
+
+    // Configurable panel shortcut (set in the options page; default Alt+P).
+    let panelShortcut = DEFAULT_PANEL_SHORTCUT;
+
+    function normalizeShortcut(combo) {
+        if (typeof combo !== 'string') return '';
+        const parts = combo.split('+').map(part => part.trim()).filter(Boolean);
+        const key = parts.pop() ?? '';
+        const modifiers = ['Ctrl', 'Alt', 'Shift', 'Meta']
+            .filter(mod => parts.some(part => part.toLowerCase() === mod.toLowerCase()));
+        if (!modifiers.length) return '';
+        const canonicalKey = key === 'Space' ? 'Space'
+            : key.length === 1 ? key.toUpperCase() : key;
+        return [...modifiers, canonicalKey].join('+');
+    }
+
+    function getEventCombo(event) {
+        const parts = [];
+        if (event.ctrlKey) parts.push('Ctrl');
+        if (event.altKey) parts.push('Alt');
+        if (event.shiftKey) parts.push('Shift');
+        if (event.metaKey) parts.push('Meta');
+        parts.push(event.key === ' ' ? 'Space'
+            : event.key.length === 1 ? event.key.toUpperCase() : event.key);
+        return parts.join('+');
+    }
+
+    const shortcut = () => normalizeShortcut(panelShortcut);
+
+    chrome.storage.local.get(PANEL_SHORTCUT_KEY, result => {
+        const stored = result?.[PANEL_SHORTCUT_KEY];
+        if (typeof stored === 'string' && stored.trim()) panelShortcut = stored.trim();
+    });
+    chrome.storage.onChanged.addListener((changes, area) => {
+        if (area === 'local' && changes[PANEL_SHORTCUT_KEY]) {
+            const stored = changes[PANEL_SHORTCUT_KEY].newValue;
+            panelShortcut = typeof stored === 'string' && stored.trim() ? stored.trim() : DEFAULT_PANEL_SHORTCUT;
+        }
+    });
+
+    document.addEventListener('keydown', event => {
+        const expected = shortcut();
+        if (!expected || getEventCombo(event) !== expected) return;
+        event.preventDefault();
+        document.querySelector('#po--toggle-folder-wrapper .po--folder-tab-toggle')?.click();
+    });
 
     PO.ui.panel = Object.freeze({ render });
 })();

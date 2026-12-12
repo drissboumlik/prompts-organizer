@@ -5,6 +5,8 @@ globalThis.PromptOrganizerConstants = Object.freeze({
     FOLDER_ORDER_START: 1,
     FOLDER_BACKGROUND_OPACITY: 0.5,
     PROMPT_BACKGROUND_OPACITY: 0.15,
+    PANEL_SHORTCUT_KEY: 'panelShortcut',
+    DEFAULT_PANEL_SHORTCUT: 'Alt+P',
     PLATFORM_LABELS: {
         chatgpt: 'ChatGPT',
         claude: 'Claude',

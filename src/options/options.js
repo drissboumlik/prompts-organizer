@@ -7,8 +7,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const saveButton = document.getElementById('po--save-button');
   const notificationDuration = 10000;
   const defaultFolderColor = '#262626';
+  const { PANEL_SHORTCUT_KEY, DEFAULT_PANEL_SHORTCUT } = globalThis.PromptOrganizerConstants;
+  const shortcutInput = document.getElementById('po--shortcut-input');
+  const shortcutResetButton = document.getElementById('po--shortcut-reset');
   let restoreMode = 'replace';
   let isRestoreLoaded = false;
+
+  const getEventCombo = event => {
+    const parts = [];
+    if (event.ctrlKey) parts.push('Ctrl');
+    if (event.altKey) parts.push('Alt');
+    if (event.shiftKey) parts.push('Shift');
+    if (event.metaKey) parts.push('Meta');
+    parts.push(event.key === ' ' ? 'Space'
+      : event.key.length === 1 ? event.key.toUpperCase() : event.key);
+    return parts.join('+');
+  };
+  const hasModifier = event => event.ctrlKey || event.altKey || event.shiftKey || event.metaKey;
+  const isModifierOnly = key => ['Control', 'Alt', 'Shift', 'Meta'].includes(key);
 
   const showNotification = (message, type = 'success') => {
     const notification = document.createElement('div');
@@ -371,6 +387,34 @@ document.addEventListener('DOMContentLoaded', () => {
       uploadInput.value = '';
     };
     reader.readAsText(file);
+  });
+
+  // Load the panel toggle shortcut
+  chrome.storage.local.get(PANEL_SHORTCUT_KEY, result => {
+    const stored = result?.[PANEL_SHORTCUT_KEY];
+    shortcutInput.value = typeof stored === 'string' && stored.trim()
+      ? stored.trim()
+      : DEFAULT_PANEL_SHORTCUT;
+  });
+
+  // Record a new shortcut: focus the field and press the desired keys
+  shortcutInput.addEventListener('keydown', event => {
+    event.preventDefault();
+    if (isModifierOnly(event.key)) return;
+    if (!hasModifier(event)) {
+      showNotification('Include at least one modifier (Ctrl, Alt, Shift, or Meta).', 'error');
+      return;
+    }
+    const combo = getEventCombo(event);
+    shortcutInput.value = combo;
+    chrome.storage.local.set({ [PANEL_SHORTCUT_KEY]: combo });
+    showNotification(`Shortcut set to ${combo}.`);
+  });
+
+  shortcutResetButton.addEventListener('click', () => {
+    shortcutInput.value = DEFAULT_PANEL_SHORTCUT;
+    chrome.storage.local.set({ [PANEL_SHORTCUT_KEY]: DEFAULT_PANEL_SHORTCUT });
+    showNotification(`Shortcut reset to ${DEFAULT_PANEL_SHORTCUT}.`);
   });
 
   restoreOptions.querySelectorAll('input[name="po--restore-mode"]').forEach(input => {
