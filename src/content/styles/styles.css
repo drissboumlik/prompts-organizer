@@ -760,6 +760,12 @@
     outline-offset: 2px;
 }
 
+.po--prompt-item-wrapper.po--drag-over {
+    outline: 2px dashed #65d8b8;
+    outline-offset: -2px;
+    background-color: rgb(101 216 184 / 10%);
+}
+
 .po--dragging {
     opacity: 0.45;
 }

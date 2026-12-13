@@ -22,9 +22,30 @@
         });
     }
 
+    function dragTypes(event) {
+        return [...(event.dataTransfer?.types || [])];
+    }
+
     function supportsDrop(event) {
-        const types = [...(event.dataTransfer?.types || [])];
+        const types = dragTypes(event);
         return types.includes(PROMPT_DRAG_TYPE) || types.includes(FOLDER_DRAG_TYPE);
+    }
+
+    function readDraggedPrompt(transfer) {
+        const { sourceFolderName, link } = JSON.parse(transfer.getData(PROMPT_DRAG_TYPE));
+        if (typeof sourceFolderName !== 'string' || typeof link !== 'string') {
+            throw new Error('Invalid dragged chat data.');
+        }
+        return { sourceFolderName, link };
+    }
+
+    /** Index to insert at, using the vertical midpoint. `sourceIndex` adjusts same-list moves. */
+    function dropIndex(event, element, targetIndex, sourceIndex = -1) {
+        const rect = element.getBoundingClientRect();
+        const insertAfter = event.clientY >= rect.top + rect.height / 2;
+        let newIndex = targetIndex + Number(insertAfter);
+        if (sourceIndex > -1 && sourceIndex < newIndex) newIndex -= 1;
+        return newIndex;
     }
 
     async function applyDrop(event, targetFolderName, targetElement) {
@@ -33,10 +54,7 @@
 
         try {
             if (transfer.types.includes(PROMPT_DRAG_TYPE)) {
-                const { sourceFolderName, link } = JSON.parse(transfer.getData(PROMPT_DRAG_TYPE));
-                if (typeof sourceFolderName !== 'string' || typeof link !== 'string') {
-                    throw new Error('Invalid dragged chat data.');
-                }
+                const { sourceFolderName, link } = readDraggedPrompt(transfer);
                 await PO.folders.movePromptToFolder(sourceFolderName, targetFolderName, link);
                 return;
             }
@@ -54,16 +72,46 @@
                 );
                 if (sourceIndex === -1 || targetIndex === -1) return;
 
-                const insertAfter = event.clientY
-                    >= targetElement.getBoundingClientRect().top
-                        + targetElement.getBoundingClientRect().height / 2;
-                let newIndex = targetIndex + Number(insertAfter);
-                if (sourceIndex < newIndex) newIndex -= 1;
-                await PO.folders.reorderFolder(draggedFolderName, newIndex);
+                await PO.folders.reorderFolder(
+                    draggedFolderName,
+                    dropIndex(event, targetElement, targetIndex, sourceIndex)
+                );
             }
         } catch (error) {
             console.error('Failed to apply drag-and-drop folder action:', error);
             PO.ui.toast.show('Could not move the chat or folder.');
+        }
+    }
+
+    async function applyPromptReorder(event, targetFolderName, targetLink, targetElement) {
+        const transfer = event.dataTransfer;
+        if (!transfer?.types.includes(PROMPT_DRAG_TYPE)) return;
+
+        try {
+            const { sourceFolderName, link } = readDraggedPrompt(transfer);
+            const folders = await PO.storage.load();
+            const sourceFolder = folders.folders.find(folder => folder.folderName === sourceFolderName);
+            const targetFolder = folders.folders.find(folder => folder.folderName === targetFolderName);
+            if (!sourceFolder || !targetFolder) return;
+
+            const sourceIndex = sourceFolder.prompts.findIndex(item =>
+                PO.platform.areSameConversationLinks(item.link, link)
+            );
+            const targetIndex = targetFolder.prompts.findIndex(item =>
+                PO.platform.areSameConversationLinks(item.link, targetLink)
+            );
+            if (sourceIndex === -1 || targetIndex === -1) return;
+
+            const sameFolder = sourceFolderName === targetFolderName;
+            await PO.folders.reorderPrompt(
+                sourceFolderName,
+                link,
+                targetFolderName,
+                dropIndex(event, targetElement, targetIndex, sameFolder ? sourceIndex : -1)
+            );
+        } catch (error) {
+            console.error('Failed to reorder chat:', error);
+            PO.ui.toast.show('Could not reorder the chat.');
         }
     }
 
@@ -254,6 +302,27 @@
                     event.currentTarget.classList.add('po--dragging');
                 },
                 dragend: clearDragStyles,
+                dragover: event => {
+                    if (!dragTypes(event).includes(PROMPT_DRAG_TYPE)) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    event.dataTransfer.dropEffect = 'move';
+                    event.currentTarget.classList.add('po--drag-over');
+                    event.currentTarget.closest('.po--folder-item-container')
+                        ?.classList.remove('po--drag-over');
+                },
+                dragleave: event => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                        event.currentTarget.classList.remove('po--drag-over');
+                    }
+                },
+                drop: event => {
+                    if (!dragTypes(event).includes(PROMPT_DRAG_TYPE)) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+                    event.currentTarget.classList.remove('po--drag-over');
+                    applyPromptReorder(event, folder.folderName, prompt.link, event.currentTarget);
+                },
             },
         }, selectionCheckbox, link, removeButton);
     }

@@ -85,6 +85,20 @@
         return PO.model.moveFolder(folders, folderName, newIndex);
     });
 
+    const reorderPrompt = (sourceFolderName, link, targetFolderName, newIndex) => PO.storage.update(folders => {
+        if (!Number.isInteger(newIndex)) return null;
+        const source = folders.folders.find(folder => folder.folderName === sourceFolderName);
+        const target = folders.folders.find(folder => folder.folderName === targetFolderName);
+        if (!source || !target) return null;
+
+        const sourceIndex = source.prompts.findIndex(item =>
+            PO.platform.areSameConversationLinks(item.link, link)
+        );
+        if (sourceIndex === -1) return null;
+        if (source === target && sourceIndex === newIndex) return null;
+        return PO.model.movePrompt(folders, sourceFolderName, link, targetFolderName, newIndex);
+    });
+
     async function bulkOrganize({ action, selections, targetFolderName }) {
         let changedCount = 0;
         const changed = await PO.storage.update(folders => {
@@ -130,6 +144,7 @@
         addPromptToFolder,
         movePromptToFolder,
         reorderFolder,
+        reorderPrompt,
         bulkOrganize,
     });
 })();

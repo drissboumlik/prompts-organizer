@@ -103,6 +103,23 @@
         return true;
     }
 
+    /** Move a chat to `newIndex` in the target folder. Same-folder drops reorder in place. */
+    function movePrompt(wrapper, sourceFolderName, link, targetFolderName, newIndex) {
+        const source = wrapper.folders.find(folder => folder.folderName === sourceFolderName);
+        const target = wrapper.folders.find(folder => folder.folderName === targetFolderName);
+        if (!source || !target) return wrapper;
+
+        const sourceIndex = source.prompts.findIndex(item =>
+            PO.platform.areSameConversationLinks(item.link, link)
+        );
+        if (sourceIndex === -1) return wrapper;
+
+        const [prompt] = source.prompts.splice(sourceIndex, 1);
+        const index = Math.max(0, Math.min(target.prompts.length, Number(newIndex) || 0));
+        target.prompts.splice(index, 0, prompt);
+        return wrapper;
+    }
+
     function validateFolderName(name) {
         if (!name) return 'Please enter a folder name.';
         if (name.length < MIN_FOLDER_NAME_LENGTH) {
@@ -119,6 +136,7 @@
         moveFolder,
         insertFolder,
         placePromptInFolder,
+        movePrompt,
         validateFolderName,
     });
 })();
