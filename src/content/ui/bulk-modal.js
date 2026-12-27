@@ -76,7 +76,7 @@
             hidden: true,
         },
             h('p', {
-                text: `Remove ${selections.length} selected chat(s) from their folders? This will not delete them from the AI platform.`,
+                text: `Remove ${selections.length} selected chat(s) from their folders? They will be moved to the trash and can be restored from the options page.`,
             }),
             h('div', { className: 'po--bulk-modal-confirmation-actions' }, confirmRemove, cancelRemove)
         );

@@ -36,7 +36,35 @@
         }));
     }
 
-    /** Always returns a valid { hidden, folders } object; never mutates the input. */
+    /** Always returns a valid { folders, prompts } trash object; never mutates the input. */
+    function normalizeTrash(trash) {
+        const source = trash && typeof trash === 'object' ? trash : {};
+        const folders = (Array.isArray(source.folders) ? source.folders : [])
+            .filter(folder => folder && typeof folder.folderName === 'string' && folder.folderName.trim())
+            .map((folder, index) => ({
+                folderName: folder.folderName,
+                color: folder.color || DEFAULT_FOLDER_COLOR,
+                hidden: Boolean(folder.hidden),
+                prompts: normalizePrompts(folder.prompts),
+                order: Number.isFinite(Number(folder.order)) ? Number(folder.order) : index,
+                deletedAt: Number.isFinite(Number(folder.deletedAt)) ? Number(folder.deletedAt) : null,
+            }));
+        const prompts = (Array.isArray(source.prompts) ? source.prompts : [])
+            .filter(prompt => prompt && typeof prompt.link === 'string')
+            .map(prompt => {
+                const platform = PO.platform.getPlatformForLink(prompt.link, prompt.platform);
+                return {
+                    name: prompt.name,
+                    link: platform?.normalizeLink(prompt.link) || prompt.link,
+                    platform: platform?.id || prompt.platform,
+                    folderName: typeof prompt.folderName === 'string' ? prompt.folderName : '',
+                    deletedAt: Number.isFinite(Number(prompt.deletedAt)) ? Number(prompt.deletedAt) : null,
+                };
+            });
+        return { folders, prompts };
+    }
+
+    /** Always returns a valid { hidden, folders, trash } object; never mutates the input. */
     function normalizeFolders(wrapper) {
         const source = Array.isArray(wrapper?.folders) ? wrapper : { hidden: true, folders: [] };
         const folders = source.folders
@@ -53,6 +81,7 @@
             ...source,
             hidden: Boolean(source.hidden),
             folders: reindex(keepFirstFolderMembership(folders)),
+            trash: normalizeTrash(source.trash),
         };
     }
 
@@ -133,6 +162,7 @@
 
     PO.model = Object.freeze({
         normalizeFolders,
+        normalizeTrash,
         moveFolder,
         insertFolder,
         placePromptInFolder,

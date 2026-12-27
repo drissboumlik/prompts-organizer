@@ -7,6 +7,8 @@
   <title>Folder data - Prompts Organizer</title>
   <link rel="stylesheet" href="options.css">
   <script src="../content/constants.js"></script>
+  <script src="../content/utils/dom.js"></script>
+  <script src="../content/ui/confirmation.js"></script>
   <script src="options.js" defer></script>
 </head>
 <body>
@@ -28,35 +30,53 @@
       <p>View and edit your folders as JSON, or save a backup to move your data between browsers.</p>
     </section>
 
-    <section class="po--editor-card" aria-labelledby="po--editor-title">
+    <section id="po--editor-card" class="po--editor-card" aria-labelledby="po--editor-title">
       <div class="po--editor-heading">
         <div>
           <h2 id="po--editor-title">Your folders</h2>
           <p>Changes take effect when you save.</p>
         </div>
-        <span class="po--format-badge">JSON</span>
+        <div class="po--editor-heading-actions">
+          <span class="po--format-badge">JSON</span>
+          <button id="po--editor-collapse" class="po--button po--secondary-button po--collapse-button" type="button"
+            aria-expanded="true" aria-controls="po--editor-body">Collapse</button>
+        </div>
       </div>
 
-      <label class="po--sr-only" for="po--folders">Folder data in JSON format</label>
-      <textarea id="po--folders" spellcheck="false" autocomplete="off" aria-describedby="po--editor-help" placeholder="Loading folder data..."></textarea>
-      <p id="po--editor-help" class="po--editor-help">Data is checked for the expected folder and chat structure before saving or exporting.</p>
+      <div id="po--editor-body" class="po--editor-body">
+        <label class="po--sr-only" for="po--folders">Folder data in JSON format</label>
+        <textarea id="po--folders" spellcheck="false" autocomplete="off" aria-describedby="po--editor-help" placeholder="Loading folder data..."></textarea>
+        <p id="po--editor-help" class="po--editor-help">Data is checked for the expected folder, chat, and trash structure before saving or exporting.</p>
 
-      <section id="po--restore-options" class="po--restore-options" aria-live="polite" hidden>
-        <p id="po--restore-summary" class="po--restore-summary"></p>
-        <p id="po--restore-warnings" class="po--restore-warnings"></p>
-        <fieldset>
-          <legend>How should this backup be applied?</legend>
-          <label>
-            <input type="radio" name="po--restore-mode" value="replace" checked />
-            Replace all saved folders
-          </label>
-          <label>
-            <input type="radio" name="po--restore-mode" value="merge" />
-            Merge with saved folders
-          </label>
-        </fieldset>
-        <p class="po--restore-help">Matching folder names are combined during a merge. Existing folder settings are kept, and duplicate chats are skipped.</p>
-      </section>
+        <section id="po--restore-options" class="po--restore-options" aria-live="polite" hidden>
+          <p id="po--restore-summary" class="po--restore-summary"></p>
+          <p id="po--restore-warnings" class="po--restore-warnings"></p>
+          <fieldset>
+            <legend>How should this backup be applied?</legend>
+            <label>
+              <input type="radio" name="po--restore-mode" value="replace" checked />
+              Replace all saved folders and trash
+            </label>
+            <label>
+              <input type="radio" name="po--restore-mode" value="merge" />
+              Merge with saved folders and trash
+            </label>
+          </fieldset>
+          <p class="po--restore-help">Matching folder names are combined during a merge. Existing folder settings are kept, and duplicate chats are skipped.</p>
+        </section>
+
+        <section class="po--trash-block" aria-labelledby="po--trash-title">
+          <div class="po--trash-block-heading">
+            <div>
+              <h3 id="po--trash-title">Trash</h3>
+              <p>Deleted folders and chats are kept here and included in backups. Restore them or remove them permanently.</p>
+            </div>
+            <button id="po--trash-empty" class="po--button po--secondary-button" type="button" hidden>Empty trash</button>
+          </div>
+          <div id="po--trash-list" class="po--trash-list"></div>
+          <p id="po--trash-empty-message" class="po--editor-help">Trash is empty.</p>
+        </section>
+      </div>
 
       <div class="po--actions">
         <button id="po--save-button" class="po--button po--save-button" type="button">

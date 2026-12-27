@@ -45,15 +45,35 @@
         return {};
     }
 
-    const deleteFolder = folderName => PO.storage.update(folders => ({
-        ...folders,
-        folders: folders.folders.filter(f => f.folderName !== folderName),
-    }));
+    const deleteFolder = folderName => PO.storage.update(folders => {
+        const folder = folders.folders.find(f => f.folderName === folderName);
+        if (!folder) return null;
+        folders.folders = folders.folders
+            .filter(f => f !== folder)
+            .map((f, index) => ({ ...f, order: index }));
+        folders.trash.folders.push({
+            ...folder,
+            prompts: folder.prompts.map(prompt => ({ ...prompt })),
+            deletedAt: Date.now(),
+        });
+        return folders;
+    });
 
     const removePrompt = (folderName, link) => PO.storage.update(folders => {
         const folder = folders.folders.find(f => f.folderName === folderName);
         if (!folder) return null;
-        folder.prompts = folder.prompts.filter(p => p.link !== link);
+        const index = folder.prompts.findIndex(p =>
+            PO.platform.areSameConversationLinks(p.link, link)
+        );
+        if (index === -1) return null;
+        const [prompt] = folder.prompts.splice(index, 1);
+        folders.trash.prompts.push({
+            name: prompt.name,
+            link: prompt.link,
+            platform: prompt.platform,
+            folderName,
+            deletedAt: Date.now(),
+        });
         return folders;
     });
 
@@ -119,7 +139,16 @@
                 if (action === 'remove') {
                     const previousLength = source.prompts.length;
                     source.prompts = source.prompts.filter(item => item.link !== prompt.link);
-                    if (source.prompts.length < previousLength) changedCount += 1;
+                    if (source.prompts.length < previousLength) {
+                        changedCount += 1;
+                        folders.trash.prompts.push({
+                            name: prompt.name,
+                            link: prompt.link,
+                            platform: prompt.platform,
+                            folderName: source.folderName,
+                            deletedAt: Date.now(),
+                        });
+                    }
                     return;
                 }
 

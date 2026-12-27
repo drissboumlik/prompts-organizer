@@ -276,7 +276,7 @@
             onClick: () => {
                 PO.ui.confirmation.show({
                     title: 'Remove prompt',
-                    message: `Are you sure you want to remove "${prompt.name}"? This action cannot be undone.`,
+                    message: `Are you sure you want to remove "${prompt.name}"? It will be moved to the trash and can be restored from the options page.`,
                     confirmText: 'Remove',
                     danger: true,
                     onConfirm: () => PO.folders.removePrompt(folder.folderName, prompt.link),
@@ -353,7 +353,7 @@
             onClick: () => {
                 PO.ui.confirmation.show({
                     title: 'Delete folder',
-                    message: `Are you sure you want to delete "${folder.folderName}"? This action cannot be undone.`,
+                    message: `Are you sure you want to delete "${folder.folderName}"? It will be moved to the trash and can be restored from the options page.`,
                     confirmText: 'Delete',
                     danger: true,
                     onConfirm: () => PO.folders.deleteFolder(folder.folderName),
