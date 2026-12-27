@@ -1054,8 +1054,7 @@
     display: flex;
     flex-direction: column;
     width: min(100%, 380px);
-    max-height: calc(100vh - 40px);
-    overflow-y: auto;
+    max-height: calc(100vh - 5rem);
     padding: 26px;
     border: 1px solid rgb(255 255 255 / 10%);
     border-radius: 10px;
@@ -1085,6 +1084,10 @@
     color: #a7b0ac;
     font-size: 0.875rem;
     line-height: 1.5;
+}
+
+.po--folder-list-modal-options {
+    overflow-y: auto;
 }
 
 .po--folder-list-modal-btn {
