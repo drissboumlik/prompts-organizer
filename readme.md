@@ -25,9 +25,10 @@ The organizer enhances your AI chat experience by providing:
   - Drag chats between folders and drag folder headers to change their order.
   - Delete prompts from folders.
   - Organize prompts efficiently.
+- **Trash**: Deleted folders and chats are moved to a trash instead of being lost. View, restore, or permanently delete them from the options page; restoring a chat recreates its original folder if needed.
 - **Bulk organization**: Select chats in the folder panel, then use the bulk-action dialog to move or remove them together.
 - **Search and filter**: Find organized chats by title or folder, and filter results by AI platform.
-- **Backup and restore**: Validate folder data before saving or exporting; restore by replacing or merging with existing data, with duplicate warnings.
+- **Backup and restore**: Validate folder data before saving or exporting; restore by replacing or merging with existing data, with duplicate warnings. Backups include the trash, and the options page live-syncs with changes made in the folder panel.
 - **Multi-platform support**: Organize ChatGPT, Claude, DeepSeek, Gemini, Mistral, Perplexity, and Copilot chats in the same folders.
 
 Platform-specific URL, DOM, and styling logic lives in `src/content/platforms/`. Each
